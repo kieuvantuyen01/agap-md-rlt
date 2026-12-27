@@ -1,0 +1,13 @@
+{
+  "progress": {
+    "scheduled": 432,
+    "validated": 432,
+    "missing": 0,
+    "errors": 0,
+    "late": 0,
+    "proofs_600s": 0
+  },
+  "runs_sha256": "eb89c165d5593f4c979b795a7bf11bdc1ae8c9496b5b65ea06d66a470bae00e3",
+  "unique_jobs": 432,
+  "unique_pairs": 432
+}

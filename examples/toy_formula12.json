@@ -1,0 +1,51 @@
+{
+  "name": "toy-formula-12",
+  "profile": "generalized",
+  "buffer": 10,
+  "gates": [
+    {"id": "G1"},
+    {"id": "G2"},
+    {"id": "APRON", "unlimited": true}
+  ],
+  "remote_gates": ["APRON"],
+  "remote_limit": 0,
+  "flights": [
+    {
+      "id": "A",
+      "arrival": 480,
+      "departure": 540,
+      "eligible_gates": ["G1", "APRON"],
+      "departing_passengers": 0,
+      "arriving_passengers": 100
+    },
+    {
+      "id": "B",
+      "arrival": 510,
+      "departure": 570,
+      "eligible_gates": ["G1", "G2", "APRON"],
+      "departing_passengers": 100,
+      "arriving_passengers": 0
+    },
+    {
+      "id": "C",
+      "arrival": 555,
+      "departure": 600,
+      "eligible_gates": ["G1", "G2", "APRON"],
+      "departing_passengers": 50,
+      "arriving_passengers": 50
+    }
+  ],
+  "distances": {
+    "terminal_to_gate": {"G1": 100, "G2": 200, "APRON": 1000},
+    "gate_to_terminal": {"G1": 110, "G2": 210, "APRON": 1000},
+    "gate_to_gate": {
+      "G1": {"G1": 0, "G2": 300, "APRON": 1000},
+      "G2": {"G1": 300, "G2": 0, "APRON": 1000},
+      "APRON": {"G1": 1000, "G2": 1000, "APRON": 0}
+    }
+  },
+  "transfer_passengers": [
+    {"from": "A", "to": "B", "passengers": 40}
+  ],
+  "forbidden_assignment_pairs": []
+}

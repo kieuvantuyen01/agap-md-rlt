@@ -1,0 +1,5 @@
+- Corridor and zone flows preserve walking costs for feasible gate assignments.
+- Quota products give the largest mean gap reduction in a 16-setting study.
+- The corridor LP improves 65 of 74 bounds and matches the other nine.
+- LP and local-search starts cut final cost by 2.09%, mainly on 150-flight cases.
+- A 600-second test halves the MD-RLT gap on larger K21 schedules.

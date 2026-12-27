@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "Tighter bounds for airport gate assignment using corridor and zone flows"
+authors:
+  - family-names: Kieu
+    given-names: Tuyen Van
+version: "0.1.0"
+date-released: 2026-12-27
+repository-code: "https://github.com/kieuvantuyen01/agap-md-rlt"

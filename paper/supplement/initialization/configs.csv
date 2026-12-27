@@ -1,0 +1,28 @@
+﻿config,standard,factorial,block,apron_rlt,triangle,clique_sep,probing,runner,arguments
+karsu23_fc,1,1,synthetic,,,,,cli,--method karsu23-mip --profile K21 --threads 1 --timeout 60 --preset karsu23-paper --conflict-form clique
+okur25_mip,1,1,synthetic,,,,,cli,--method okur25-mip --profile K21 --threads 1 --timeout 60 --preset okur25-paper --conflict-form clique
+karsu23_rfh,1,1,synthetic,,,,,cli,--method karsu23-rfh --profile K21 --threads 1 --timeout 60 --preset karsu23-paper --rfh-initial-beta 6
+okur25_sg,1,1,synthetic,,,,,cli,--method okur25-lr --profile K21 --threads 1 --timeout 60 --preset okur25-paper --lr-update subgradient
+okur25_bundle,1,1,synthetic,,,,,cli,--method okur25-lr --profile K21 --threads 1 --timeout 60 --preset okur25-paper --lr-update bundle
+metric_rlt_auto,1,1,synthetic,1,1,1,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --contact-mode auto
+sf_no_apron_rlt,1,1,synthetic,0,1,1,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --contact-mode auto
+sf_no_padberg,1,1,synthetic,1,0,1,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-padberg-cuts --contact-mode auto
+sf_no_clique_cuts,1,1,synthetic,1,1,0,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-clique-cuts-sep --contact-mode auto
+sf_no_probing,1,1,synthetic,1,1,1,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-probing --contact-mode auto
+sf_no_phase2_m2,1,0,synthetic,,,,,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-clique-rlt --contact-mode flow
+sf_decomp_only,1,0,synthetic,,,,,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --no-padberg-cuts --no-rc-apron-fixing --no-apron-probing --no-clique-rlt --contact-mode flow
+factor_1100,0,1,synthetic,1,1,0,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-clique-cuts-sep --no-apron-probing --contact-mode auto
+factor_1010,0,1,synthetic,1,0,1,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-padberg-cuts --no-apron-probing --contact-mode auto
+factor_1001,0,1,synthetic,1,0,0,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-padberg-cuts --no-clique-cuts-sep --contact-mode auto
+factor_1000,0,1,synthetic,1,0,0,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-padberg-cuts --no-clique-cuts-sep --no-apron-probing --contact-mode auto
+factor_0110,0,1,synthetic,0,1,1,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-apron-probing --contact-mode auto
+factor_0101,0,1,synthetic,0,1,0,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-clique-cuts-sep --contact-mode auto
+factor_0100,0,1,synthetic,0,1,0,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-clique-cuts-sep --no-apron-probing --contact-mode auto
+factor_0011,0,1,synthetic,0,0,1,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-padberg-cuts --contact-mode auto
+factor_0010,0,1,synthetic,0,0,1,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-padberg-cuts --no-apron-probing --contact-mode auto
+factor_0001,0,1,synthetic,0,0,0,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-padberg-cuts --no-clique-cuts-sep --contact-mode auto
+factor_0000,0,1,synthetic,0,0,0,0,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --keep-full-y --no-padberg-cuts --no-clique-cuts-sep --no-apron-probing --contact-mode auto
+fc_matched,1,1,matched,,,,,expQ,
+gc_flow_matched,1,1,matched,,,,,expQ,
+md_rlt_matched,1,1,matched,,,,,expQ,
+icn_rfh,1,1,ICN standalone,,,,,cli,--method karsu23-rfh --profile EXT --threads 1 --timeout 60 --conflict-form clique --rfh-initial-beta 8

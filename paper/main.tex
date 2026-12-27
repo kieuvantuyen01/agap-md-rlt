@@ -1,0 +1,911 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,threeparttable,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{flafter}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\journal{Computers \& Industrial Engineering}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\newcommand{\MDRLT}{\textup{MD-RLT}}
+\newcommand{\FC}{\textup{FC}}
+\newcommand{\RFH}{\textup{RFH}}
+\newcommand{\OKMIP}{\textup{OK-MIP}}
+\newcommand{\OKLRSG}{\textup{OK-LR-SG}}
+\newcommand{\OKLRB}{\textup{OK-LR-B}}
+
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\cnotenum#1{}%
+  \def\fnref#1{}%
+  \def\ead#1{}%
+}
+
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Tighter bounds for airport gate assignment using corridor and zone flows}
+
+\author[inst1]{Tuyen Van Kieu}
+\author[inst1]{Long Duc Nguyen}
+\author[inst1]{Khanh Van To\corref{cor1}}
+\ead{khanhtv@vnu.edu.vn}
+
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={VNU University of Engineering and Technology},
+            city={Hanoi},
+            country={Vietnam}}
+
+\begin{abstract}
+A feasible airport gate plan gives walking costs, while a valid lower bound measures how much further optimization could save. We develop metric decomposition with reformulation--linearization (MD-RLT), which routes flows along corridors or between zones and adds valid inequalities for remote assignments and gate capacity. The formulation preserves the cost of every integer assignment.
+
+We compare six implementations on 74 synthetic schedules with three seeds and a 60-second limit. MD-RLT proves optimality at all seeds on 22 schedules and has a mean gap of 2.10\%, compared with 15.49\% for a three-index flow model and 40.51\% for a four-index model. In matched formulation tests, the corridor model raises 65 of 74 LP bounds and reduces the mean integer gap from 14.87\% to 6.47\%. A controlled 888-run initialization study shows that adding an LP-derived candidate and local search reduces final cost by 2.09\% relative to the matched baseline, mainly on 150-flight schedules. On 20 Incheon scenarios, shared starts and bounds give mean gaps of 44.81\% for gate-level flows and 4.30\% for zone flows. A paired 600-second test on 24 larger K21 schedules reduces the MD-RLT mean gap from 2.123\% to 1.057\%, while producing no optimality proofs. The results separate improvements in bounds, feasible plans and passenger-group costs under a fixed computational budget.
+\end{abstract}
+\begin{keyword}
+Airport gate assignment \sep Passenger walking distance \sep Mixed-integer programming \sep Network flows \sep Reformulation--linearization technique
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+
+Assigning a flight to a gate close to the terminal entrance can shorten the walk for departing passengers and lengthen the walk for passengers arriving from a connecting flight. A second flight may need the same gate at the same time. When contact gates are scarce, the airport must also decide which flights to send to remote stands. These decisions link the walking distances of several passenger groups to the occupancy of individual gates \citep{dorndorf2007,das2020}.
+
+We study two static planning settings. In the first, the airport uses the fewest possible remote assignments and then minimizes total passenger walking distance \citep{karsu2021,karsu2023,okur2025}. In the second, all flights use contact gates and the airport minimizes walking distance directly \citep{li2022}. In either setting a planner who stops an optimization run early has two questions. How good is the best available schedule? How much could further optimization still save?
+
+A feasible assignment answers the first question. A lower bound on the minimum cost helps answer the second. The passenger-flow model of \citet{karsu2023} aggregates transfers by origin flight, yet each origin can still require a variable for every pair of gates. The four-index formulation studied by \citet{okur2025} keeps flight pairs separate. Both representations can be costly when many gates are eligible. Their continuous relaxations can also split flights among gates in ways that understate the distance passengers must walk.
+
+An airport layout provides two opportunities to improve the model. First, many gate pairs share the same walking segments. On a straight pier, for example, transfer cost depends on how many passengers cross each segment and on its length. Second, a segment divides the gates into two sets with known capacities. If three flights overlap and only two gates lie on one side, at least one flight must use the other side or a remote stand. The products used to price transfers can also express this restriction.
+
+We develop a method called metric decomposition with the reformulation--linearization technique (\MDRLT{}). It checks which distance identities hold before selecting a flow model. Our contribution has three parts.
+\begin{enumerate}
+\item We derive cost-preserving flow formulations for corridors and groups of gates with common distance patterns. We identify cases in which the linear programming (LP) bound equals that of the three-index formulation and cases in which it can improve.
+\item We use terminal quotas and the capacity on both sides of a corridor to restrict fractional assignments. We give separating examples and show how to remove assignments that cannot improve the incumbent while retaining a valid global bound.
+\item We measure the effect of each change. A six-method comparison evaluates feasible costs and proofs of optimality. Paired LP and integer solves isolate the flow formulation. Two factorial experiments examine four strengthening procedures and two ways to improve the starting plan. A separate comparison on Incheon data fixes the initial assignment and bound so that we can distinguish progress in the search from differences in initialization.
+\end{enumerate}
+
+\section{Related work}\label{sec:lit}
+
+\subsection{Walking distance and gate capacity}
+Early gate assignment models linked aircraft positions to passenger walking distance \citep{babic1984,bihr1990}. Transfer costs involve two decisions because both the arriving and departing gates determine the walk \citep{haghani1998,ding2005}. Other objectives include gate utilization, aircraft movement and the balance between walking distance and apron use \citep{bolat1999,maharjan2012,das2017}. Surveys by \citet{dorndorf2007} and \citet{das2020} distinguish these objectives from the scheduling constraints that define a feasible plan.
+
+For terminals with interchangeable contact gates, \citet{karsu2021} determine the minimum number of apron assignments by network flow. Fixing that minimum leaves a quadratic assignment problem. \citet{karsu2023} replace the flow for each flight pair by the total demand from one flight to each destination gate. Their formulation, denoted by \FC{}, reduces the number of flow variables from order $|E|m^2$ to order $nm^2$ for $n$ flights, $m$ gates and a set $E$ of directed transfers. We retain origin aggregation and examine which parts of the gate-pair index can be removed.
+
+\subsection{Relaxations and lower bounds}
+The Boolean quadric polytope \citep{padberg1989} and the reformulation--linearization technique (RLT) \citep{sherali1990} provide inequalities for products of binary variables. Flow-based linearizations have also been used in branch-and-cut for quadratic assignment \citep{erdogan2007}. In airport applications, researchers have used column generation \citep{li2021}, multicommodity flows \citep{wang2022} and Lagrangian relaxation \citep{okur2025}. The last approach provides two close comparisons for this study because both its subgradient and bundle implementations produce a bound and a feasible plan.
+
+We apply RLT to the terminal quotas and to the capacity of a set of gates on one side of a corridor. The first step couples pairs of remote assignments even when no passenger travels between the flights. The second step limits how a fractional solution can place overlapping flights near each other. The link between these inequalities and the distance representation is central to the method.
+
+\subsection{Feasible plans and operational scope}
+Tabu search, population-based methods and restricted mathematical programs provide feasible assignments on large instances \citep{cheng2012,cheng2017,deng2017,dellorco2017,yu2016}. \citet{li2022} use a learning-based tabu search and report results for Incheon. \citet{karsu2023} restrict the candidate gates of each flight to obtain a feasible assignment. We use their restricted-formulation heuristic (\RFH{}) as a cost benchmark. A bound for its restricted set of assignments need not hold when all eligible gates are available.
+
+Robust scheduling and reassignment models address delays, risk and recovery \citep{dorndorf2008,seker2012,xu2017,zhang2025,yu2025}. Here the timetable is fixed. We vary connection windows and turnaround buffers in separate experiments to examine how the results depend on these inputs. Table~\ref{tab:position} summarizes the structural differences from the representative studies most directly related to our formulation.
+
+\begin{table}[!ht]\centering
+\caption{Positioning of the present formulation relative to representative airport gate-assignment studies.}\label{tab:position}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{5.90cm}@{}}
+\toprule
+Work & Core representation & What this study adds or isolates\\\midrule
+\citet{karsu2021} & Apron-minimum network flow for gate assignment. & Retains the terminal-quota structure and adds corridor residual flows.\\
+\citet{karsu2023} & Origin-aggregated gate flows and a restricted heuristic. & Supplies the three-index baseline and the matched flow comparison.\\
+\citet{li2021} & Column generation with submodular pricing. & Represents a decomposition alternative outside the corridor and zone identities.\\
+\citet{wang2022} & Multicommodity flows for robust gate allocation. & Addresses a robustness objective, whereas this study tests distance-preserving bounds.\\
+\citet{li2022} & Learning-driven feasible and infeasible tabu search. & Provides the Incheon instances used in our matched comparison.\\
+\citet{okur2025} & Four-index transfer model with subgradient and bundle relaxations. & Supplies the four-index and Lagrangian baselines.\\
+This study & Corridor residual flows, zone flows and MD-RLT. & Combines valid inequalities, probing and matched ablations of formulation, initialization and strengthening.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gate assignment and passenger flows}\label{sec:problem}
+
+\subsection{Flight intervals and remote stands}
+Let $I$ contain $n$ flights. Flight $i$ occupies its gate over the half-open interval $[a_i,d_i)$, including any turnaround buffer. Flights $i,j$ conflict when $\max(a_i,a_j)<\min(d_i,d_j)$. An empty interval consumes no capacity. A clique is a group of pairwise conflicting flights.
+
+In the two-terminal problem (\textsc{AGAP-WD\&AA}), $I_T$ and $K_T$ are the flights and contact gates of terminal $T\in\{D,I\}$, domestic or international. The gate sets are disjoint. Write $m_T=|K_T|$, $K=K_D\cup K_I$ and $m=|K|$. A flight in $I_T$ can use any gate in $K_T$ or the apron $a$, which represents remote stands with unlimited capacity. Write $T(i)$ for the terminal of flight $i$ and $K_i=K_{T(i)}\cup\{a\}$.
+
+Let $x_{ik}=1$ when flight $i$ uses gate $k$, with $r_i=x_{ia}$. For the set $\mathcal Q_T$ of maximal cliques in terminal $T$, feasibility requires
+
+
+\begin{align}
+    \sum_{k \in K_T} x_{ik} + r_i &= 1 && \forall T \in \{D, I\},\; \forall i \in I_T, \label{eq:assign} \\
+    \sum_{i \in Q} x_{ik} &\le 1 && \forall T \in \{D, I\},\; \forall Q \in \mathcal{Q}_T,\; \forall k \in K_T, \label{eq:clique} \\
+    x_{ik}, r_i &\in \{0, 1\} && \forall T \in \{D, I\},\; \forall i \in I_T,\; \forall k \in K_T. \label{eq:bin}
+\end{align}
+We first minimize the number of apron assignments. Since terminals have disjoint gate sets, we can solve this problem separately for each terminal \citep{karsu2021}. A set of intervals fits on $m_T$ gates exactly when no clique contains more than $m_T$ of them \citep{krishnamoorthy2012}. Ordering the maximal cliques by time gives consecutive ones in each flight column, so the following LP has an integer optimum.
+\begin{equation}
+    R_T^* = \min \left\{ \sum_{i \in I_T} r_i \;\middle|\; \sum_{i \in Q} (1 - r_i) \le m_T \;\;\forall Q \in \mathcal{Q}_T,\;\; r_i \in [0, 1] \;\;\forall i \in I_T \right\} \label{eq:rstar}
+\end{equation}
+We then minimize walking distance under \eqref{eq:assign}--\eqref{eq:bin} and the resulting quotas
+\begin{equation}
+    \sum_{i \in I_T} r_i = R_T^* \qquad \forall T \in \{D, I\}. \label{eq:apron_quota}
+\end{equation}
+In the contact-only variant (\textsc{AGAP-WD}), $K_i$ contains only eligible contact gates, $r_i=0$, and each gate has unit capacity in every maximal clique of the full interval graph. We denote this family of cliques by $\mathcal Q$.
+
+\subsection{Passenger costs and reference formulations}
+For flight $i$, let $p_i^{\rm in}$ count departing passengers who enter the airport and $p_i^{\rm out}$ arriving passengers who leave it. Their distances at gate $k$ are $d_k^{\rm in}$ and $d_k^{\rm out}$. Let $p_{ij}$ count passengers transferring from $i$ to $j$, $E=\{(i,j):p_{ij}>0\}$ and $d_{k\ell}$ be the distance from gate $k$ to gate $\ell$. Counts and distances are nonnegative integers. The total passenger walking cost is
+\begin{equation}
+    W(x) = \sum_{i \in I} \sum_{k \in K_i} \bigl(p_i^{\text{in}} d_k^{\text{in}} + p_i^{\text{out}} d_k^{\text{out}}\bigr) x_{ik} + \sum_{(i, j) \in E} p_{ij} \sum_{k \in K_i} \sum_{\ell \in K_j} d_{k\ell} x_{ik} x_{j\ell}. \label{eq:obj}
+\end{equation}
+We denote the first term's unit coefficient by $c_{ik}$. Self-transfers, where present, contribute a linear cost $p_{ii}d_{kk}$ at gate $k$.
+
+Two linearizations provide reference points. In the three-index formulation (\FC{}) of \citet{karsu2023}, origin flight $i$ sends $P_i=\sum_j p_{ij}$ passengers. Set $x_{ik}=0$ outside $K_i$. The nonnegative flows $f_{ik\ell}$ have marginals
+\[
+ \sum_\ell f_{ik\ell}=P_i x_{ik},\qquad
+ \sum_k f_{ik\ell}=\sum_j p_{ij}x_{j\ell}.
+\]
+Their cost is $\sum_{i,k,\ell}d_{k\ell}f_{ik\ell}$. In the four-index model (\OKMIP{}) studied by \citet{okur2025}, each transfer pair has its own nonnegative variables $w_{ij,k\ell}$ with row sums $x_{ik}$ and column sums $x_{j\ell}$. Their cost coefficients are $p_{ij}d_{k\ell}$. Both formulations recover \eqref{eq:obj} at binary assignments. Their LP relaxations can use different fractional routings.
+
+\section{Using gate distances and capacity to strengthen the model}\label{sec:method}
+\subsection{Choosing a flow representation}\label{sec:decomp}
+
+We first check the distance matrix against the two corridor patterns below. If neither fits, we test for repeated distances between groups of gates, then for a graph of shortest paths (\ref{app:metric}). If no reduction applies, we use \FC{}. Each test checks the distance identities on the input matrix. The recognition rules and numerical thresholds are in the supplement.
+
+\subsubsection{Corridors}
+The corridor model assumes two terminals with unrestricted eligibility within each terminal, symmetric transfer distances, equal entrance and exit distances and $d_{aa}=0$. The inputs have at most one positive direction per distinct pair and no additional gate-pair restrictions. Order gates $g_0,\ldots,g_{m_T-1}$ by distinct entrance distances within each terminal. Subtract the minimum to obtain coordinates $h_k$, also written $h_{T,t}$ for gate $g_t$, so that $h_{T,0}=0$. The within-terminal distance is $|h_k-h_\ell|$. The two layouts differ in how passengers walk between terminals and to the apron.
+\begin{itemize}
+\item On \emph{opposed arms}, a passenger travels back to the junction before entering the other arm. The cross-terminal distance is $c_{\rm cross}+h_k+h_\ell$ and the apron distance from gate $k$ in $T$ is $a_T+h_k$.
+\item On \emph{parallel arms}, corresponding gates share coordinates. The cross-terminal distance is $c_{\rm cross}+|h_k-h_\ell|$ and the apron distance is constant at $a_T$. We require $a_T$ to be at least half the span of the coordinates.
+\end{itemize}
+In both two-terminal corridor modes, introduce bilinear apron products $y_{ij} \in [0, 1]$ linearizing $r_i r_j$ with McCormick inequalities
+\begin{equation}
+    y_{ij} \le r_i, \qquad y_{ij} \le r_j, \qquad y_{ij} \ge r_i + r_j - 1 \label{eq:mccormick}
+\end{equation}
+for unordered pairs of distinct flights with positive terminal quotas at both endpoints. Otherwise the product is zero. Write $w_{ij}=p_{ij}+p_{ji}$ for the total transfer demand of a distinct pair.
+For opposed-arm terminals, let $h(i) = \sum_{k \in K_{T(i)}} h_k x_{ik}$ denote the realized contact-gate height of flight $i$, which vanishes automatically whenever $r_i = 1$. Checking all four binary apron states $(r_i, r_j) \in \{0, 1\}^2$ shows that every cross-terminal pair $(i, j)$ ($i \in I_T, j \in I_{T'}, T \neq T'$) satisfies the exact algebraic identity
+\begin{equation}
+    d^{\text{cross}}(i, j) = h(i) + h(j) + c_{\text{cross}} + (a_{T'} - c_{\text{cross}}) r_i + (a_T - c_{\text{cross}}) r_j + (c_{\text{cross}} - a_T - a_{T'}) y_{ij}, \label{eq:opp_cross_exact}
+\end{equation}
+where $a_T$ charges a contact endpoint in $T$ when its partner uses the apron. Thus cross-terminal transfers need no flow variables. Within a terminal, extract $a_T(r_i+r_j-2y_{ij})$ per passenger and place the apron at coordinate zero. The remaining distance is the path length on the chain of consecutive gates.
+
+For parallel arms let $\Delta_h=\max_c h_c-\min_c h_c$ and $A_T^*=a_T-\Delta_h/2\ge0$. The two terminals share a chain of gate coordinates. Each position connects to the apron by an edge of length $\Delta_h/2$. A route through the apron cannot shorten the distance between contact positions because their separation is at most $\Delta_h$. For a pair with $i\in I_T$ and $j\in I_{T'}$, add the following charge per passenger to the network cost.
+\[
+ A_T^*(r_j-y_{ij})+A_{T'}^*(r_i-y_{ij})
+ +\mathbf{1}_{T\ne T'}c_{\text{cross}}(1-r_i-r_j+y_{ij}).
+\]
+Thus the \emph{contact} endpoint determines the apron charge. For example, when $i$ uses the apron and $j$ uses a contact gate, the total is $\Delta_h/2+A_{T'}^*=a_{T'}$. We call this chain with apron edges the Spine-Star network.
+
+For either layout, replace each network edge by two arcs of the same length. Let $X_{iv}$ sum the assignments of $i$ mapped to node $v$ and let $J_i$ comprise destinations in the same terminal for opposed arms and all destinations for parallel arms. The residual flow $F_{i,uv}\ge0$ satisfies
+\begin{equation}
+ \sum_{u:(v,u)\in A}F_{i,vu}-\sum_{u:(u,v)\in A}F_{i,uv}
+ =\sum_{j\in J_i}p_{ij}(X_{iv}-X_{jv})\qquad\forall i,v ,
+\end{equation}
+where $A$ is the arc set. We price each flow by its arc length and add the extracted terms weighted by passenger counts. This uses $O(nm)$ flow variables. The quota products can require a further $O(n^2)$ variables.
+
+\begin{proposition}[Corridor flows]\label{prop:corridor}
+\begin{enumerate}
+\item The opposed-arm chain preserves the minimum routing cost of every integer assignment.
+\item The parallel-arm network has the same property.
+\item Fix a binary apron vector. At any consistent fractional gate assignment, the base corridor and \FC{} flow minima agree if (a) all transfers are within terminals or (b) the arms are parallel and no flight uses the apron. Cross-terminal transfers on opposed arms or fractional apron choices on parallel arms can give a strictly stronger corridor LP bound.
+\end{enumerate}
+\end{proposition}
+\ref{app:proofs} gives the proofs and examples. The comparisons concern the base LPs before adding independent lower bounds.
+
+\subsubsection{Gate classes and zones}
+The converted Incheon matrix has repeated rows and columns. We exploit these numerical identities without assuming a physical route between the corresponding gates.
+First group interchangeable gates into classes. Each class $C_c$ has identical terminal membership, eligibility, entrance and exit costs, and full distance rows and columns. Next subtract the exit and entrance distances $e_k^{\rm out}=d_k^{\rm out}$ and $e_\ell^{\rm in}=d_\ell^{\rm in}$ from $d_{k\ell}$. Classes with identical residual rows and columns can share a zone. Classes determine where a flight may park. Zones determine which transfer flows need separate prices.
+
+\begin{proposition}[Zone flows]\label{prop:zone}
+Consider unit-capacity contact gates with no apron or additional gate-pair restrictions. Suppose $q$ classes form $Z$ zones, with class indices $Z_u$ and gates $G_u=\bigcup_{c\in Z_u} C_c$ in zone $u$. If
+\[
+ d_{k\ell}=e_k^{\rm out}+e_\ell^{\rm in}+R_{uv}
+ \qquad(k\in G_u,\ \ell\in G_v),
+\]
+binary class assignments $x_{ic}$ with $\sum_{i\in Q}x_{ic}\le |C_c|$ for $Q\in\mathcal Q$ and $Z^2$ nonnegative zone flows per origin preserve both the integer optimum and the LP bound of \FC{}. A class assignment decodes to physical gates at the same cost.
+\end{proposition}
+\begin{proof}
+Write $P_i=\sum_jp_{ij}$. Substituting the distance identity into \eqref{eq:obj} assigns gate $k$ the additional linear cost $P_i e_k^{\rm out}+e_k^{\rm in}\sum_jp_{ji}$ for flight $i$. This is constant within each class. The remaining cost is $\sum_{i,u,v}R_{u,v}w_{i,u,v}$, with
+\[
+ \sum_v w_{i,u,v}=P_i\sum_{c\in Z_u}x_{ic},
+ \qquad
+ \sum_u w_{i,u,v}=\sum_j p_{ij}\sum_{c\in Z_v}x_{jc}.
+\]
+Summing gate assignments over $C_c$ and \FC{} flows over $G_u\times G_v$ gives these constraints at unchanged cost.
+
+Conversely, set $x_{ik}=x_{ic}/|C_c|$ for $k\in C_c$. The class capacities imply all gate clique inequalities. For origin $i$, let $s_k=P_i x_{ik}$ and $t_\ell=\sum_j p_{ij}x_{j\ell}$, taking ineligible assignments as zero. For $k\in G_u$ and $\ell\in G_v$, set
+\[
+ f_{ik\ell}=w_{i,u,v}\frac{s_k}{\sum_{h\in G_u}s_h}
+                        \frac{t_\ell}{\sum_{h\in G_v}t_h}.
+\]
+A zero denominator forces $w_{i,u,v}=0$, in which case we set $f_{ik\ell}=0$. Summing over either gate index gives the required \FC{} marginal, and each zone pair retains its cost.
+
+For integer decoding, assign empty intervals directly. In each class, process nonempty intervals in arrival order using a min-heap of gate release times. If the earliest gate were still busy, the arriving flight and all busy flights would exceed the class clique capacity. This procedure preserves costs and takes $O(m+n\log n)$ time including initialization and sorting.
+\end{proof}
+For Incheon, 74 gates form 33 classes in six zones of 21, 1, 1, 1, 20 and 30 gates. The number of flow variables per origin falls from $74^2=5{,}476$ to $6^2=36$.
+Consequently a better bound under a time limit can arise from solving a smaller model further, even when compression leaves the base LP optimum unchanged.
+
+\subsection{Restrictions on fractional assignments}\label{sec:poly}
+\subsubsection{How many flights can share the apron?}
+The LP can assign the same fraction of each flight to the apron and price each transfer as though both flights always use the same type of stand. The terminal quota limits how often these joint choices can occur.
+Multiplying each terminal's exact apron quota \eqref{eq:apron_quota} by $r_i \in \{0, 1\}$ and substituting $r_i^2 = r_i$ and $r_i r_j = y_{ij}$ gives the following $2n$ formal equalities. A product with a zero-quota endpoint is identically zero.
+\begin{align}
+    \sum_{j \in I_T \setminus \{i\}} y_{ij} &= (R_T^* - 1) r_i && \forall T \in \{D, I\},\; \forall i \in I_T, \label{eq:rlt_same} \\
+    \sum_{j \in I_{T'}} y_{ij} &= R_{T'}^* r_i && \forall T \in \{D, I\},\; \forall i \in I_T,\; T' \neq T. \label{eq:rlt_cross}
+\end{align}
+Let $I_{\text{active}}=\{i:R_{T(i)}^*>0\}$. We store one $y_{ij}$ per unordered pair of active flights, including pairs with zero demand. If $k$ terminals have positive quotas, the full $M_1$ model creates $k|I_{\text{active}}|$ quota-product rows. The omitted rows reduce to $0=0$. We also separate the Padberg triangle inequalities \citep{padberg1989} on triples $\{i,j,k\}$.
+\begin{align}
+    y_{ij} + y_{ik} - y_{jk} &\le r_i, \label{eq:pad1} \\
+    r_i + r_j + r_k - y_{ij} - y_{ik} - y_{jk} &\le 1. \label{eq:pad2}
+\end{align}
+
+\begin{theorem}[Apron products]\label{thm:apron_rlt}
+Let $G_T=(I_T,E_T)$ join distinct flights in $I_T$ when $w_{ij}>0$. Define mismatch as $r_i+r_j-2y_{ij}$.
+\begin{enumerate}
+\item Equations~\eqref{eq:rlt_same}--\eqref{eq:rlt_cross} hold at every feasible integer assignment.
+\item At a uniform fractional point $r_i=\bar r=R_T^*/|I_T|\in(0,1)$, the sum of mismatches on edges incident to $i$ is at least $2(\deg_{G_T}(i)-R_T^*+1)\bar r$ under \eqref{eq:rlt_same} and \eqref{eq:mccormick}. This is positive when $\deg_{G_T}(i)>R_T^*-1$.
+\item In the projected apron relaxation on a six-cycle with $R_T^*=3$ and $r_i=1/2$, the quota equations allow zero mismatch on all edges. Adding the six consecutive triangle inequalities \eqref{eq:pad1} raises the minimum total mismatch to two.
+\end{enumerate}
+\end{theorem}
+These examples isolate the apron decisions. Gate capacities can independently rule out a uniform assignment. We call the first corridor model $M_1$.
+At the root of $M_1$, \MDRLT{} checks \eqref{eq:pad1}--\eqref{eq:pad2} by matrix operations on the active flights $I_{\text{active}}$. It adds violated inequalities and reoptimizes by dual simplex.
+
+\subsubsection{Capacity on both sides of a corridor}
+The second model $M_2$ tracks selected flight pairs separately. This makes it possible to enforce the number of gates available on each side of a corridor segment.
+Consider a cut after gate $g_t$ in terminal $T$, where $0\le t\le m_T-2$. Define the occupancy indicators for the two sides by
+\begin{equation*}
+    R_{i,t} = \sum_{c = t+1}^{m_T - 1} x_{i, g_c}, \qquad L_{i,t} = \sum_{c = 0}^{t} x_{i, g_c} = 1 - R_{i,t} - r_i,
+\end{equation*}
+and use McCormick bounds for $z_{ij}^t=R_{i,t}R_{j,t}$ at integral assignments. In parallel arms each flight uses the coordinates of its own terminal on the shared height axis. The expression $R_{i,t}+R_{j,t}-2z_{ij}^t$ counts a crossing when exactly one endpoint lies to the right. On opposed arms an apron endpoint has $R_{i,t}=0$ at every cut. Model $M_2$ replaces aggregated flow for selected pairs by the following sum on each applicable axis, with $w_{ij}=p_{ij}+p_{ji}$,
+\begin{equation}
+    \sum_{\{i, j\} \in E_{\text{disagg}}} w_{ij} \sum_{t = 0}^{m_T - 2} (h_{T, t+1} - h_{T, t}) \bigl(R_{i,t} + R_{j,t} - 2 z_{ij}^t\bigr), \label{eq:m2_disagg}
+\end{equation}
+where eligibility for $E_{\text{disagg}}$ depends on the layout. On opposed arms the pair must be in the same terminal and neither flight may be fixed to the apron. On parallel arms both flights must be fixed to contact gates, possibly in different terminals. For those cross-terminal pairs we add the constant $w_{ij}c_{\text{cross}}$. Let $N_p$ count unordered pairs with positive transfer weight before filtering. With disaggregation enabled, we include all eligible pairs when $N_p\max_T(m_T-1)\le 10{,}000$. Above this threshold we retain only eligible pairs in a common active terminal clique. Remaining costs use aggregated flows or the direct apron and cross-terminal terms. For aggregated flows, the Stage-1 model $M_1$ groups transfers by the directed origin flight in the input, whereas the reduced model $M_2$ first merges bidirectional demands $w_{ij} = p_{ij} + p_{ji}$ and assigns each remaining aggregated flow to the smaller flight index ($i < j$). Both conventions preserve every integer objective under symmetric gate distances, although the different origin grouping can alter the continuous LP relaxation. During separation, further $z$ variables can be created for clique pairs as needed. Both sides use only the product families $z$ and $y$.
+
+\begin{theorem}[Capacity inequalities at a corridor cut]
+\label{thm:clique_rlt}
+Let $Q \subseteq I_T$ be any maximal overlapping flight clique in terminal $T$ with $|Q| \ge 3$, and let $t \in \{0, \dots, m_T - 2\}$ be a corridor cut.
+\begin{enumerate}
+    \item Right-side capacity gives
+    \begin{equation}
+        \sum_{j \in Q \setminus \{i\}} z_{ij}^t \le (m_T - 2 - t) R_{i,t} \qquad \forall i \in Q. \label{eq:rlt_right}
+    \end{equation}
+    \item Left-side capacity gives
+    \begin{equation}
+        \sum_{j \in Q \setminus \{i\}} \bigl(z_{ij}^t + y_{ij} - R_{j,t} - r_j\bigr) \le (t + 1 - |Q|)\bigl(1 - R_{i,t} - r_i\bigr) \qquad \forall i \in Q. \label{eq:rlt_left}
+    \end{equation}
+    \item \emph{(Point separation)} There exist zero-transfer-cost fractional solutions of the base four-index \OKMIP{} relaxation that violate \eqref{eq:rlt_left}. Consider four equally spaced gates at heights $0,1,2,3$ and three overlapping flights with $r_i=0$, positive transfer weight on every pair and no non-transfer demand. Give every flight mass $1/3$ at each of the first three gates.
+\end{enumerate}
+\end{theorem}
+Figure~\ref{fig:arch} shows the three distance patterns and the fractional assignments excluded by the inequalities.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\scriptsize,
+    gate/.style={circle, draw=black, line width=0.65pt, minimum size=5.0mm, inner sep=0pt, fill=white, font=\scriptsize},
+    apron/.style={rectangle, draw=black, line width=0.75pt, rounded corners=1.5pt, minimum height=5.0mm, inner xsep=3.5pt, fill=black!8, font=\scriptsize},
+    zone/.style={rectangle, draw=black, line width=0.7pt, rounded corners=2pt, minimum height=5.4mm, inner xsep=2.2pt, fill=black!5, font=\scriptsize},
+    cnode/.style={circle, draw=black, line width=0.65pt, minimum size=4.6mm, inner sep=0pt, fill=white, font=\scriptsize}
+]
+
+% ================= ROW 1: PANEL (a) Geometry-to-Flow Reductions (full 16 cm width, >= 8pt labels) =================
+\node[anchor=west, font=\small\bfseries] at (0.0, 8.05) {(a) Flow networks for three distance patterns};
+\draw[black!40, line width=0.5pt, rounded corners=2pt] (0.0, 4.45) rectangle (16.0, 7.75);
+
+% Sub-panel (a-i): Opposed-Arm 1D Line (x = 0.15 .. 5.15)
+\node[anchor=west, font=\scriptsize\bfseries] at (0.18, 7.45) {(i) Opposed-Arm 1D Corridor};
+\node[gate] (og0) at (0.58, 6.38) {$g_0$};
+\node[gate] (og1) at (1.53, 6.38) {$g_1$};
+\node[gate] (og2) at (2.48, 6.38) {$g_2$};
+\node[gate] (og3) at (3.43, 6.38) {$g_3$};
+\node[apron] (oap) at (0.58, 5.61) {$a$};
+\draw[dashed, line width=0.7pt] (2.005, 6.95) -- (2.005, 5.82);
+\draw[line width=0.75pt] (og0) -- node[above, font=\scriptsize] {$\Delta_0$} (og1)
+    -- node[above=1pt, fill=white, inner sep=0.8pt, font=\scriptsize] {$\Delta_1$} (og2)
+    -- node[above, font=\scriptsize] {$\Delta_2$} (og3);
+\node[font=\scriptsize] at (2.80, 5.55) {cut $t$ (two directed arcs)};
+\draw[dotted, line width=0.75pt] (og0) -- (oap);
+\node[font=\scriptsize, anchor=west, align=left, text width=4.85cm] at (0.18, 4.86) {Apron at $h_0$ after extraction\\$O(nm)$ same-terminal flows};
+
+\draw[black!20, line width=0.45pt] (5.20, 4.60) -- (5.20, 7.60);
+
+% Sub-panel (a-ii): Parallel-Arm Spine-Star (x = 5.35 .. 10.45)
+\node[anchor=west, font=\scriptsize\bfseries] at (5.38, 7.45) {(ii) Parallel-Arm Spine-Star};
+\node[gate] (pg0) at (5.92, 6.68) {$c_0$};
+\node[gate] (pg1) at (7.12, 6.68) {$c_1$};
+\node[gate] (pg2) at (8.32, 6.68) {$c_2$};
+\node[gate] (pg3) at (9.52, 6.68) {$c_3$};
+\node[apron] (pap) at (7.72, 5.65) {Apron $a$};
+\draw[line width=0.8pt] (pg0) -- (pg1) -- (pg2) -- (pg3);
+\draw[line width=0.55pt] (pg0) -- (pap.north west);
+\draw[line width=0.55pt] (pg1) -- (pap.north);
+\draw[line width=0.55pt] (pg2) -- (pap.north);
+\draw[line width=0.55pt] (pg3) -- (pap.north east);
+\node[font=\scriptsize] at (9.45, 5.88) {wt.\ $\Delta_h/2$};
+\node[font=\scriptsize, anchor=west, align=left, text width=4.9cm] at (5.38, 4.86) {Extract $A_T^* = a_T - \Delta_h/2$;\\$m_T{+}1$ nodes, $O(nm)$ flows};
+
+\draw[black!20, line width=0.45pt] (10.50, 4.60) -- (10.50, 7.60);
+
+% Sub-panel (a-iii): Zone-Residual Contraction (x = 10.65 .. 15.85)
+\node[anchor=west, font=\scriptsize\bfseries] at (10.68, 7.45) {(iii) Zone-Residual ($74{\to}33{\to}6$)};
+\foreach \i in {0,...,5}{
+  \foreach \j in {0,...,5}{
+    \filldraw[draw=black!60,fill=black!8,line width=0.32pt] (10.90+0.245*\i,5.63+0.245*\j) rectangle ++(0.245,0.245);
+  }
+  \fill[black!36] (10.91+0.245*\i,6.865-0.245*\i) rectangle ++(0.225,0.225);
+}
+\node[font=\scriptsize,anchor=west,align=left] at (12.53,6.35) {$6\times 6$ zone pairs\\including $u=v$\\36 flows per origin};
+
+\node[font=\scriptsize,anchor=west,align=left] at (10.68,4.96) {$d_{k\ell}=e_k^{\rm out}+e_\ell^{\rm in}+R_{uv}$\\$O(nZ^2)$ flow variables};
+
+% ================= ROW 2: PANEL (b) Worked Polyhedral Examples (full 16 cm width, >= 8pt labels) =================
+\node[anchor=west, font=\small\bfseries] at (0.0, 3.95) {(b) Fractional solutions excluded by the cuts (Theorems~\ref{thm:apron_rlt} and~\ref{thm:clique_rlt})};
+\draw[black!40, line width=0.5pt, rounded corners=2pt] (0.0, 0.0) rectangle (16.0, 3.65);
+
+% Sub-panel (b-i): Theorem 1 6-Cycle (x = 0.15 .. 7.85)
+\node[anchor=west, font=\scriptsize\bfseries] at (0.18, 3.35) {(i) Theorem~\ref{thm:apron_rlt}: 6-Cycle ($|I_T|=6$, $R_T^*=3$, $\bar r = 1/2$)};
+\foreach \k/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[cnode] (v\k) at ({1.50 + 1.04*cos(\ang)}, {1.62 + 0.96*sin(\ang)}) {\k};
+}
+\draw[line width=0.85pt] (v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v1);
+\draw[dashed, line width=0.7pt] (v6) -- (v2);
+\node[font=\scriptsize, fill=white, inner sep=1pt] at (1.50, 1.75) {$y_{62}{=}0$};
+\node[font=\scriptsize, align=left, anchor=west, text width=5.10cm] at (2.80, 2.38) {\textbf{Quota products} $\deg{=}2{=}R_T^*{-}1$\\$y_{\text{edge}}{=}\tfrac{1}{2},\; y_{\text{ch}}{=}0 \Rightarrow \text{mismatch}{=}0$};
+\node[font=\scriptsize, align=left, anchor=west, text width=5.10cm] at (2.80, 1.00) {\textbf{+ Padberg} \eqref{eq:pad1}: $y_{61}{+}y_{12}{-}y_{62}\le r_1$\\Violation $1/2$ at each vertex};
+
+\draw[black!20, line width=0.45pt] (8.00, 0.15) -- (8.00, 3.50);
+
+% Sub-panel (b-ii): Theorem 2 4-Gate 3-Flight Clique (x = 8.15 .. 15.85)
+\node[anchor=west, font=\scriptsize\bfseries] at (8.20, 3.35) {(ii) Theorem~\ref{thm:clique_rlt}: Three flights ($Q=\{1,2,3\}$)};
+\node[gate, fill=black!12] (cg0) at (9.35, 2.25) {$g_0$};
+\node[gate, fill=black!12] (cg1) at (10.95, 2.25) {$g_1$};
+\node[gate, fill=black!12] (cg2) at (12.55, 2.25) {$g_2$};
+\node[gate] (cg3) at (14.15, 2.25) {$g_3$};
+\draw[line width=0.75pt] (cg0)--(cg1)--(cg2)--(cg3);
+\draw[dashed, line width=0.9pt] (11.75, 2.72) -- (11.75, 1.72);
+\node[font=\scriptsize] at (10.15, 2.84) {Left ($t{+}1 = 2$)};
+\node[font=\scriptsize] at (13.35, 2.84) {Right ($2$ gates)};
+\node[font=\scriptsize] at (11.75, 1.50) {cut $t=1$};
+\node[font=\scriptsize, align=left, anchor=west, text width=7.55cm] at (8.20, 0.66) {$x_i=(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3},0)$ ($L_{i,1}{=}\tfrac{2}{3},\, R_{i,1}{=}\tfrac{1}{3},\, z_{ij}^1{=}\tfrac{1}{3}$)\\At zero cost, \eqref{eq:rlt_left} is violated by $2/3$.};
+\end{tikzpicture}
+\caption{Distance models and separating inequalities. In (a), the opposed-arm network locates the apron at $h_0$ after cost extraction. The zone model retains all ordered zone pairs, including the diagonal. In (b), six triangle inequalities raise the six-cycle LP bound from zero to two. The clique inequality excludes a zero-cost fractional solution of the base \OKMIP{} relaxation.}
+\label{fig:arch}
+\end{figure}
+\subsection{Retaining a feasible plan during variable fixing}
+\label{sec:fixing}
+
+The corridor solver keeps its best feasible assignment $x_0$ outside the reduced model. Its cost $U=W(x_0)$ sets the target for domain reduction. This preserves the incumbent even if the reduction excludes it. We obtain candidates by rounding the Stage-1 relaxation $M_1$ subject to terminal quotas and interval conflicts and by applying the greedy heuristic of \citet{karsu2021}. Local search uses adjacency lists to evaluate relocations and swaps in time proportional to the transfer degrees of the affected flights. When time permits, a contact-only flow model refines the gate assignments with the apron set fixed. If the initial LP times out, we try the greedy heuristic directly.
+
+\paragraph{Stage 1} We fix $r_i=0$ in terminals with zero apron quota. For positive quotas, an optimal $M_1$ relaxation and a feasible incumbent allow us to test the remaining apron variables against $U-1$, the largest integer cost that improves on $U$. We first apply reduced-cost fixing, then probe the remaining candidates by temporarily imposing $r_i=b$ for $b\in\{0,1\}$. We fix $r_i=1-b$ if the forced branch is proven infeasible or its lower bound rules out an improvement (Proposition~\ref{prop:fixing}).
+
+\paragraph{Residual quotas} Let $F_{\text{apron}}$ contain the flights fixed to the apron and $F_{\text{free}}$ those with unfixed apron variables. Each terminal retains the equality
+\[
+\sum_{i\in F_{\text{free}}\cap I_T} r_i
+= R_T^{\text{rem}} = R_T^* - |F_{\text{apron}}\cap I_T|,
+\]
+even for an empty sum. If $R_T^{\text{rem}}$ falls outside $[0,|F_{\text{free}}\cap I_T|]$, the external incumbent, when available, is optimal.
+
+\paragraph{Stage 2} Let $n_{\text{active}}=n-|F_{\text{apron}}|$. The disaggregated model $M_2$ requires $n_{\text{active}}\le 105$ on both layouts. Parallel-arm layouts also require $|F_{\text{free}}|\le 20$. On this route, the solver separates two-sided clique cuts and applies a second reduced-cost test to contact and free apron variables. This pass uses $U$ and skips assignments in $x_0$. Outside this route, the solver either restores integrality on $M_1$ or rebuilds a reduced flow model.
+\begin{proposition}[Two-stage fixing and global bounds]
+\label{prop:fixing}
+Assume integer costs as in Section~\ref{sec:problem}. Retain a feasible assignment $x_0$ of cost $U$ outside the model. Let $z_{\rm LP}(M)$ and $\bar c$ denote the value and reduced costs at an optimal LP basis of $M$.
+\begin{enumerate}
+    \item \emph{Stage 1.} Flipping a nonbasic $r_i$ in $M_1$ gives the lower bound $z_{\rm LP}(M_1)+|\bar c_i|$. Exclude the flipped value if this bound exceeds $U-1$ or if probing proves infeasibility or a lower bound above $U-1$. Sequential exclusions with all residual quota equations retained preserve every strictly improving solution. Infeasibility of the quotas or the reduced MIP certifies $x_0$ as optimal.
+    \item \emph{Stage 2.} In $M_2$, a nonbasic assignment variable $x_{ik}=0$ with $z_{\rm LP}(M_2)+\bar c_{ik}>U$ can be fixed to zero without losing any solution of cost at most $U$ in the reduced domain.
+    \item \emph{Termination.} Let $L$ be the strongest valid integer lower bound from preprocessing and root LPs on the retained domains, excluding probe branches. If the reduced MIP returns a valid dual bound $z_{\rm BND}$, then $\min\{U,\max\{L,\lceil z_{\rm BND}-\epsilon\rceil\}\}$ is a global lower bound for any $\epsilon\ge0$.
+\end{enumerate}
+\end{proposition}
+Algorithm~\ref{alg:mdrlt} uses $T_{\text{eff}}$ from Section~\ref{sec:protocol} and $\epsilon=10^{-5}$. Each optimal root solve updates $L\gets\max\{L,\lceil z_{\rm LP}-\epsilon\rceil\}$. A timeout leaves the last valid bound in place. The supplement gives the time limits and selection rules.
+\begin{algorithm}[!htbp]
+\small\DontPrintSemicolon
+\caption{Gate assignment with a time limit}\label{alg:mdrlt}
+\KwIn{Flight intervals, eligible gates, demands, distances and a time budget}
+Compute quotas and the analytical lower bound $L$ (\ref{app:bound})\;
+Select the flow representation by Section~\ref{sec:decomp}\;
+\lIf{the model is not a corridor}{\Return the selected solver's assignment, cost and bound}
+Solve the $M_1$ relaxation with quota products and separate triangles at optimal LP solutions\;
+Keep the best feasible start $x_0$ and cost $U$ externally, using $U=\infty$ if none exists\;
+\lIf{$L\ge U$}{\Return the incumbent with proof of optimality}
+When possible, fix apron choices by reduced costs and probing, then update quotas\;
+\lIf{a residual quota is impossible}{\Return the incumbent with proof of optimality}
+\eIf{the size tests admit $M_2$}{
+Solve its LP, separate clique cuts and fix variables by Proposition~\ref{prop:fixing}\;
+}{Reuse $M_1$ or rebuild the reduced flow model\;}
+Search the selected model with bound $L$ and validate any improving assignment\;
+\Return the best plan, its cost and the bound capped at that cost per Proposition~\ref{prop:fixing}\;
+\end{algorithm}
+\FloatBarrier
+
+\section{Computational experiments}\label{sec:exp}
+We ask how closely each method bounds the best possible assignment, which components account for the differences, and how much passengers gain when all formulations start from the same schedule.
+
+\subsection{Datasets}\label{sec:data}
+Table~\ref{tab:datasets} describes 94 inputs built from 81 timetables. We use all 74 synthetic schedules for the six-method comparison, the paired formulation tests and both factorial experiments. The Incheon schedules have no apron decision and allow us to isolate the effect of reducing the flow network.
+
+\begin{table}[!htbp]\centering
+\caption{Input data. The last column counts cases that require at least one remote assignment. Incheon has 20 demand scenarios on seven timetables.}\label{tab:datasets}
+\small
+\begin{tabular}{@{}llrrlr@{}}
+\toprule
+Dataset & Layout & Cases & Gates & Flights & Apron required\\\midrule
+K21 & Parallel & 32 & 18 & 30, 50, 100, 150 & 24\\
+    & Opposed & 16 & 18 & 30, 50, 100, 150 & 12\\
+Extra8 & Both & 8 & 18 & 50, 100 & 6\\
+Sim38 & Opposed & 18 & 38 & 50, 100, 150 & 11\\
+Incheon & Six zones & 20 & 74 & 279--304 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The synthetic generator follows the two load settings of \citet{karsu2021}, Set 1 (moderate) and Set 2 (heavy). K21 has nine gates per terminal and four parallel and two opposed schedules per size and load. Extra8 adds one independently generated schedule per layout, size and load. Sim38 has 19 gates per terminal and three schedules per size and load. The generator caps non-transfer demand at 100 in both terminals, compared with 75 for international flights in the original 18-gate study. The equal split in Sim38 also differs from the 12/26 gate split at Atat\"urk. These are simulated layouts. The supplement lists generator seeds and input checksums.
+
+We converted the Incheon matrices of \citet{li2022} for scenarios labelled $\pi=0.1,0.3,0.5$, with Thursday absent at $0.1$. These labels indicate demand settings. For example, transfers account for 13.80\% of trips in Friday's $0.5$ scenario. We retained directed transfers between distinct flights and all 74 positive diagonal gate distances. We excluded 3,285 same-flight transfers across the files. Tuesday contains one empty occupancy interval. Seven Sunday arcs from flight F304 represent 46 passengers whose connections cross the daily time boundary. We treat those arcs as proximity weights. All Incheon comparisons below use this conversion.
+
+\subsection{Methods, time limits and measures}\label{sec:protocol}
+\paragraph{Synthetic schedules}
+We compare \MDRLT{} with five implementations chosen to cover different ways of solving the same two-level problem. The three-index \FC{} and four-index \OKMIP{} models test how aggregating flows affects the bound. Two Lagrangian relaxations of the four-index model use subgradient (\OKLRSG{}) or proximal bundle (\OKLRB{}) updates and recover feasible schedules \citep{okur2025}. The restricted-formulation heuristic \RFH{} solves smaller \FC{} subproblems, starting with six candidate gates per flight and expanding the sets \citep{karsu2023}. Its restricted bound cannot certify the full problem. We include it in all cost comparisons.
+
+In the six-method comparison, each implementation uses its own construction heuristic. For example, \FC{} and \OKMIP{} use a longest-path construction and local search, while \MDRLT{} can also round an LP solution. All five methods that report bounds use the analytical bound in \ref{app:bound}. These comparisons evaluate our implementations under a common budget. Published objective values from other inputs or time limits do not enter the rankings.
+
+\paragraph{Incheon}
+We compare three models with the same initialization. \FC{} uses individual gates. GC-Flow merges equivalent gates into 33 classes and retains $33^2$ ordered class pairs per origin. \MDRLT{} uses $6^2$ zone pairs. For each scenario and seed we solve a linear-cost assignment over classes, decode the gates and perform local search. Each model receives that assignment, the same lower bound and the same remaining budget, with a two-second internal margin. We omit the redundant apron pass in \FC{}. This design isolates the change in flow representation. The two Lagrangian implementations rely on the two-terminal structure and we did not include a four-index arm in this matched experiment. As an independent cost comparison, \RFH{} uses a single pass with eight gates per flight including its starting gate. Our implementation ranks gates by non-transfer cost, whereas \citet{karsu2023} also use transfer demand.
+
+\paragraph{Budget and verification}
+We used Gurobi 12.0.3 on a Google Compute Engine \texttt{c4-highcpu-8} running Ubuntu 22.04 LTS with 16 GB RAM and an Intel Xeon Platinum 8581C. Each run used one solver thread, with up to four simultaneous jobs. For the six-method comparison, both factorial experiments and the Incheon comparison we used solver seeds 1, 2 and 3. From 60 seconds we deduct six seconds for reporting and the time spent loading data and computing analytical bounds to obtain $T_{\rm eff}$. Shared preparation time counts toward each matched Incheon run. For these comparisons we require both the internal clock and elapsed time through process return to meet the limit. We checked eligibility, gate occupancy, quotas and objective values against the saved assignments. Across runs on each input, the largest reported lower bound never exceeded the smallest feasible cost. We use Gurobi's branch-and-bound dual bounds without independent proof verification.
+
+The initial batch comprised $74\times(16+5)\times3+20\times4\times3=4{,}902$ runs. Four baseline implementations returned 114 results late on 13 synthetic schedules. We removed redundant reporting work and repeated \emph{all} six methods and three seeds on those schedules. All 234 repeats finished on time. We replace each affected block in full, giving 1,332 on-time observations for the six-method comparison. \ref{app:time} reports both batches. The factorial analysis uses all 3,552 original \MDRLT{} runs, including its full configuration. The Incheon analysis uses the original 240 runs. The six-method and factorial comparisons share runs. Section~\ref{sec:control} uses a separate batch of 148 LP solves and 444 integer runs on the same synthetic schedules. Section~\ref{sec:init} examines 888 further runs with different starting procedures.
+
+\paragraph{Evaluation metrics}
+For feasible cost $U$ and valid lower bound $L$, the relative gap is
+\begin{equation}\label{eq:gap}
+ g(U,L)=100\,\frac{U-L}{U}.
+\end{equation}
+It bounds the percentage of the current cost that a better plan could save. A gap of 5\% does not imply that a 5\% saving is attainable. We count a proof when the solver certifies optimality on time. We average gaps over seeds within a schedule and give each schedule equal weight. For Incheon we also average scenarios within each day. The seeds measure solver variation on a fixed input.
+
+For each schedule and seed we credit every method tied for the lowest observed cost. In pairwise cost comparisons against method $b$, we compute $100(1-U_{\rm MD}/U_b)$ within a seed, then average over three seeds. Positive values favor \MDRLT{}. We report model size as the number of variables and linear constraints in the recorded mixed-integer programs.
+
+\subsection{Overall results on synthetic schedules}\label{sec:overall}
+Across 74 schedules, \MDRLT{} attained the lowest cost in 168 of 222 comparisons, including ties, and certified 22 schedules at every seed (Table~\ref{tab:all}). Its mean gap was 2.10\%, compared with 15.49\% for \FC{} and 40.51\% for \OKMIP{}. Relative to \RFH{}, the median saving was only 0.067\%. The cost and bound comparisons therefore answer different questions.
+
+\begin{table}[!htbp]\centering
+\caption{Overall performance on 74 synthetic schedules. Best counts lowest costs including ties, Proofs counts certified runs and All three counts schedules certified at every seed. The last four columns compare \MDRLT{} with the row method using the mean relative saving per schedule. Gaps and median savings are percentages.}\label{tab:all}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Each method (222 runs)} &\multicolumn{4}{c}{Cost of \MDRLT{} (74 schedules)}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Method & Best & Proofs & All three & Gap & Lower & Equal & Higher & Saving\\\midrule
+MD-RLT & 168 & 66 & 22 & 2.10 & -- & -- & -- & --\\
+FC & 47 & 14 & 4 & 15.49 & 61 & 10 & 3 & 0.752\\
+OK-MIP & 37 & 29 & 9 & 40.51 & 63 & 11 & 0 & 1.262\\
+OK-LR-SG & 24 & 0 & 0 & 20.09 & 58 & 2 & 14 & 0.262\\
+OK-LR-B & 24 & 0 & 0 & 54.46 & 58 & 2 & 14 & 0.275\\
+RFH & 61 & -- & -- & -- & 46 & 9 & 19 & 0.067\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On K21, \MDRLT{} proved optimality at all three seeds on 16 of 48 schedules. \FC{} did so on four and \OKMIP{} on seven (Table~\ref{tab:overall}). The mean gaps were 1.20\%, 10.86\% and 36.31\%. The four-index model thus proved more cases than \FC{} while leaving a larger gap on average. Figure~\ref{fig:gaps} shows this difference across gap thresholds.
+
+\begin{table}[!htbp]\centering
+\caption{Performance by dataset under a 60-second limit. Columns follow Table~\ref{tab:all}. The text reports Extra8 separately. Dashes indicate that \RFH{} supplies no global bound.}\label{tab:overall}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{K21 (144 runs per method)} &\multicolumn{4}{c}{Sim38 (54 runs per method)}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Method & Best & Proofs & All three & Gap & Best & Proofs & All three & Gap\\\midrule
+MD-RLT & 111 & 48 & 16 & 1.20 & 33 & 12 & 4 & 4.87\\
+FC & 40 & 14 & 4 & 10.86 & 4 & 0 & 0 & 28.37\\
+OK-MIP & 27 & 23 & 7 & 36.31 & 7 & 3 & 1 & 50.75\\
+OK-LR-SG & 14 & 0 & 0 & 16.11 & 10 & 0 & 0 & 33.02\\
+OK-LR-B & 14 & 0 & 0 & 56.71 & 10 & 0 & 0 & 47.35\\
+RFH & 44 & -- & -- & -- & 17 & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.96\linewidth]{figures/thresholds.pdf}
+\caption{Fraction of schedules meeting a gap threshold after averaging over seeds. Higher curves indicate more schedules within a given threshold. The horizontal coordinate uses $\log(1+g)$ spacing to show small gaps.}\label{fig:gaps}
+\end{figure}
+
+\paragraph{Difficulty by problem size}
+We use flight and gate counts to describe difficulty under the common budget. All twelve 30-flight K21 schedules and four of twelve 50-flight schedules were solved by \MDRLT{} at every seed. At 100 and 150 flights none of the five bounding methods certified a K21 optimum within 60 seconds. Mean \MDRLT{} gaps by increasing flight count were 0.00\%, 0.55\%, 1.86\% and 2.39\%. These sizes identify where this particular computation became difficult.
+
+\paragraph{Sensitivity to the time budget}
+To test whether this pattern was specific to the 60-second budget, we repeated the six-method comparison on the 24 larger K21 schedules in the factorial plan (12 schedules with 100 flights and 12 with 150 flights, across the parallel and opposed layouts). Each schedule--method pair used the same three seeds as the main batch and a 600-second limit, giving 432 runs. Table~\ref{tab:t600} reports paired gaps for the five methods with a global bound in both batches. The MD-RLT mean gap fell from 2.123\% to 1.057\%, while FC fell from 17.061\% to 9.500\%. OK-MIP and OK-LR-SG also improved their bounds, whereas OK-LR-B returned the same feasible cost and gap in all 72 pairs. The 600-second run reduced the feasible cost for MD-RLT in 56 of 72 pairs and for FC in all 72; the other three bounded methods never changed their feasible cost. None of the 360 bounded-method runs proved optimality at 600 seconds. OK-LR-SG reached its 1,000-iteration cap in all 72 runs and therefore returned before the wall-clock limit in many cases. For OK-LR-B, the raw Lagrangian bound was below the analytical bound in all 72 runs, so the reported lower bound and gap were unchanged. RFH supplies no global lower bound at either budget, so its gap is omitted. At 600 seconds, MD-RLT had the lowest feasible cost in 52 of 72 schedule--seed pairs. At the schedule level it beat RFH on 18 schedules, tied none and lost six, with a median saving of 0.354\%; against FC the counts were 21, 0 and 3, with a median saving of 0.535\%.
+
+\begin{table}[!htbp]\centering
+\caption{Paired time-budget sensitivity on 24 larger K21 schedules. Each paired row contains 72 schedule--seed observations. Gap reduction is the 60-second gap minus the 600-second gap in percentage points. RFH supplies no global lower bound, so both gap columns are omitted for that row.}\label{tab:t600}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Gap 60 s & Gap 600 s & Reduction & Cost lower at 600 s & Proofs at 600 s\\\midrule
+MD-RLT & 2.123 & 1.057 & 1.066 & 56/72 & 0\\
+FC & 17.061 & 9.500 & 7.561 & 72/72 & 0\\
+OK-MIP & 63.757 & 40.500 & 23.257 & 0/72 & 0\\
+OK-LR-SG & 24.612 & 6.943 & 17.669 & 0/72 & 0\\
+OK-LR-B & 61.697 & 61.697 & 0.000 & 0/72 & 0\\
+RFH & -- & -- & -- & 60/72 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Increasing the gate count makes the difference in model size more pronounced (Table~\ref{tab:size}). On Sim38 the mean \MDRLT{} gap rose from 0.77\% at 50 flights to 5.14\% at 100 and 8.70\% at 150. At 150 flights, \FC{} and \OKMIP{} returned the same starting cost and analytical bound in all 18 paired runs. Neither improved either value, leaving a mean gap of 59.73\%. On the eight additional 18-gate schedules (Extra8), \MDRLT{} attained the lowest cost in all 24 runs and proved two schedules at all seeds. Its mean gap was 1.31\%, compared with 14.28\% for \FC{} and 42.70\% for \OKMIP{}.
+
+\begin{table}[!htbp]\centering
+\caption{Median numbers of variables and linear constraints. For \MDRLT{} we count the last model reached in each run, including runs that ended before Stage~2.}\label{tab:size}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{K21}&\multicolumn{2}{c}{Extra8}&\multicolumn{2}{c}{Sim38}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & Variables & Rows & Variables & Rows & Variables & Rows\\\midrule
+MD-RLT & 8,632.5 & 15,456 & 6,188.5 & 15,263.5 & 13,762 & 30,580.5\\
+FC & 14,440 & 2,405.5 & 14,310 & 2,398.5 & 77,870 & 6,450\\
+OK-MIP & 213,700 & 42,974 & 215,250 & 43,145.5 & 1,324,200 & 133,052\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost differences by dataset}
+On K21, \MDRLT{} reduced cost relative to \FC{} on 37 schedules, tied on nine and increased cost on two. Its median saving was 0.670\%. Against \RFH{}, the counts were 29, seven and twelve, with a median saving of 0.060\%. On Sim38 the corresponding counts against \RFH{} were nine, two and seven, and the median saving was 0.017\%. A planner concerned solely with a feasible plan therefore has a competitive alternative in \RFH{}.
+
+\subsection{What changes when only the flow formulation changes?}\label{sec:control}
+The six implementations differ in how they construct a plan and search for improvements. To isolate the choice of formulation, we compared two single-stage models on the same 74 schedules. FC-Control routes passengers between gates. MD-Base uses the corridor representation of Section~\ref{sec:decomp}. Both use the same terminal quotas, assignment variables, maximal cliques and lower bounds on remote use in each clique. A zero terminal quota fixes every corresponding $r_i$ to zero. MD-Base includes all three inequalities in \eqref{eq:mccormick} for a pair only if $w_{ij}>0$ and both terminal quotas are positive.
+
+\paragraph{Continuous relaxations}
+We solved both LPs from scratch with the default choice of algorithm, seed 1 and a 600-second limit on optimization. Neither LP included the analytical bound. All 148 solves reached optimality. Table~\ref{tab:controlLP} groups schedules by the conditions in Proposition~\ref{prop:corridor}. The nine parallel schedules with zero quotas gave equal bounds. MD-Base gave a higher bound on every other schedule, including all 12 opposed layouts without remote assignments. On opposed arms the model prices cross-terminal transfers directly even when gate assignments are fractional.
+
+\begin{table}[!htbp]\centering
+\caption{Continuous relaxations by layout and total remote quota. Higher counts increases above 0.001 cost units. Lift is the median percentage increase over the FC-Control optimum. Times are medians in seconds, measured separately for model construction and optimization. F denotes FC-Control and M denotes MD-Base.}\label{tab:controlLP}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{2}{c}{Build} & \multicolumn{2}{c}{Solve}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Layout, quota & Schedules & Higher & Lift & F & M & F & M\\\midrule
+Parallel, zero & 9 & 0 & 0.00 & 0.034 & 0.019 & 0.198 & 0.043\\
+Parallel, positive & 27 & 27 & 18.59 & 0.082 & 0.115 & 1.538 & 1.495\\
+Opposed, zero & 12 & 12 & 5.18 & 0.107 & 0.068 & 0.906 & 0.029\\
+Opposed, positive & 26 & 26 & 11.76 & 0.118 & 0.156 & 5.519 & 2.054\\
+All & 74 & 65 & 11.28 & 0.082 & 0.114 & 2.092 & 0.541\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MD-Base used fewer variables on all 74 schedules. The median fell from 19,450 to 5,493.5, while the median row count rose from 3,182 to 4,298.5. The extra rows link apron products to assignments. MD-Base took less time to solve on 64 schedules. On the six 150-flight Sim38 schedules, the median LP solve took 64.10 seconds for FC-Control and 10.39 seconds for MD-Base.
+
+\paragraph{Integer search from the same plan}
+In a separate batch of 444 runs, we computed the analytical bound and the \FC{} starting assignment once per schedule and seed. Both models received that bound and the same feasible plan. Each paid the full preparation time, including the longest-path heuristic and local search. Each then built a fresh model. We alternated the order within pairs. We used seeds 1, 2 and 3, one thread, automatic method selection, default MIP focus and zero absolute and relative gap tolerances. Neither model used a strict incumbent cutoff, our strengthening procedures or a second search stage.
+
+Of the 60 seconds we reserved six for reporting and two for solver termination. Preparation and model construction left 39.09--51.76 seconds for optimization. All results arrived within budget, measured through validation and the first write of each assignment. The supplement reports progress at 5, 10, 20, 30 and 45 seconds and at completion.
+
+\begin{table}[!htbp]\centering
+\caption{Paired single-stage runs. Each schedule contributes three seeds. The gap columns are means in percent. Difference is the FC-Control gap minus the MD-Base gap in percentage points. Saving is the mean percentage reduction in walking cost relative to FC-Control. Proofs count runs for FC-Control (F) and MD-Base (M).}\label{tab:controlMIP}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Mean gap}& & &\multicolumn{2}{c}{Proofs}\\
+\cmidrule(lr){2-3}\cmidrule(l){6-7}
+Layout, quota & FC-Control & MD-Base & Difference & Saving & F & M\\\midrule
+Parallel, zero & 5.75 & 6.32 & $-0.56$ & $-0.115$ & 9 & 9\\
+Parallel, positive & 12.20 & 6.50 & 5.70 & 0.067 & 0 & 0\\
+Opposed, zero & 4.79 & 1.01 & 3.78 & 0.124 & 6 & 24\\
+Opposed, positive & 25.45 & 9.03 & 16.43 & 1.134 & 0 & 6\\
+All & 14.87 & 6.47 & 8.40 & 0.429 & 15 & 39\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MD-Base reduced the mean gap from 14.87\% to 6.47\% (Table~\ref{tab:controlMIP}). The paired reduction was 8.40 percentage points, with a 95\% percentile interval of 5.90 to 11.27 from 10,000 resamples of whole schedules. The first checkpoint covering all 222 pairs was 20 seconds, when the mean gaps were 19.46\% and 9.37\%. On parallel arms with zero quotas the mean gap was 0.56 points larger for MD-Base despite its smaller model. On opposed arms with positive quotas it was 16.43 points smaller.
+
+How much of the gap difference reflects better assignments? Holding the common starting cost $U_0$ fixed, we computed $100(L_M-L_F)/U_0$ for the two final bounds. This term averaged 7.78 points. Substituting each model's final plan accounted for the remaining 0.61 points. Mean walking cost fell by 0.429\%, with a median saving of zero. By schedule, MD-Base reduced cost on 30, tied on 12 and increased it on 32. On the six 150-flight Sim38 schedules, FC-Control returned both starting values in all 18 runs and MD-Base improved both in all 18. Excluding those six schedules in a sensitivity check left a mean gap reduction of 5.08 points and a mean cost increase of 0.049\%.
+
+\subsection{Ablation of four strengthening procedures}\label{sec:ablation}
+We switch four components on and off independently. They are the apron quota equations for products (A), triangle inequalities (T), two-sided clique separation (C) and probing of apron decisions (P). All 16 configurations use the same distance decomposition and enforce the original quotas. The switch for C controls separation within the detailed model. The switch for P controls probing, which can also affect the choice of model. A component may be enabled and never triggered.
+
+\paragraph{What remains with all four components off}
+Even with all four off, configuration \texttt{0000} retains the full set of apron products for eligible terminals, LP-based initialization, reduced-cost fixing and the option to refine the contact assignment. It used $M_2$ in 120 of 222 runs. Its mean gap of 3.079\% describes this two-stage procedure.
+
+In an exploratory comparison with MD-Base on the same schedule and seed, the mean difference was 3.396 points. Averaging the two orders of substituting final costs and bounds attributed 3.196 points to costs and 0.200 to bounds. Runs in which \texttt{0000} never used $M_2$ contributed 2.588 of the 3.396 points. This comparison motivates the separate test of starting plans in Section~\ref{sec:init}.
+
+Table~\ref{tab:ablate} reports two effects. Removing one component from the full method measures its contribution with the other three enabled. For the factorial effect we instead pair each configuration with the one differing only in that component. For each schedule we average the gap with the component off minus the gap with it on across the eight pairs and three seeds. We then average over schedules. Positive effects indicate smaller gaps when enabled.
+
+\begin{table}[!htbp]\centering
+\caption{Component effects on the original 222 schedule--seed pairs per configuration, including Full. Mean gaps are percentages. Changes and factorial effects are percentage points. Intervals are pointwise 95\% percentiles from 10,000 resamples of whole schedules.}\label{tab:ablate}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & Proofs & Mean gap & Change & Factorial effect & Interval\\\midrule
+Full & 66 & 2.104 & -- & -- & --\\
+Without A & 63 & 2.884 & 0.780 & 0.572 & $[0.330,0.836]$\\
+Without T & 66 & 2.250 & 0.146 & 0.041 & $[-0.037,0.100]$\\
+Without C & 44 & 2.486 & 0.382 & 0.341 & $[0.129,0.605]$\\
+Without P & 52 & 2.137 & 0.033 & 0.017 & $[-0.014,0.049]$\\
+All four off & 44 & 3.079 & 0.975 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full method achieved the smallest mean gap among the 16 settings (\ref{app:matrix}). The apron equations produced the largest average reduction, 0.572 points. On the 53 schedules with positive quotas, this effect was 0.798 points. The other 21 schedules had no apron decisions. The triangles reduced the gap by 0.166 points on average with the quota equations enabled and increased it by 0.085 points without them. The six-cycle example in Theorem~\ref{thm:apron_rlt} illustrates how the equations can make a triangle informative. The interaction estimates are exploratory.
+
+Clique separation had the largest impact on proofs. Removing it reduced the count from 66 to 44. Of the 22 additional proofs, 21 came from schedules with positive quotas. The average factorial effect on the gap was larger on schedules with zero quotas (0.984 points) than on those with positive quotas (0.086 points). Turning off probing cost 14 proofs despite changing the mean gap by only 0.033 points. With probing the solver reached $M_2$ in 148 runs, compared with 120 without probing. Of the 14 additional proofs, six occurred in runs that switched to $M_2$ and eight in runs that used $M_2$ in both settings.
+
+\paragraph{LP effects of the added inequalities on K21}
+An earlier sequence of LP solves on the 48 K21 schedules measures the increment from each family of inequalities. We count increases above 0.001 cost units and give the median percentage increase over the preceding relaxation. Among the 36 positive-quota cases, adding quota products improved 34 bounds (2.89\%), and subsequent triangles improved 25 (0.26\%). Within 36 paired $M_2$ solves, clique cuts improved 26 bounds (0.63\%). We compare $M_2$ with its own uncut relaxation because it changes the grouping of flows.
+
+\subsection{How much does the starting plan matter?}\label{sec:init}
+The comparison with MD-Base in Section~\ref{sec:control} suggests that the choice of starting plan may explain part of the cost difference. We tested two changes to initialization in a separate $2\times2$ experiment on the same 74 schedules. Each setting used three seeds and the 60-second budget, giving 888 runs. Table~\ref{tab:init} reports the matched starting-plan results.
+
+All settings first constructed the standard Karsu plan and its usual local improvement. One factor added a second candidate from the optimal root LP. We projected fractional apron decisions onto a feasible binary pattern when needed and greedily assigned the remaining contact flights. The other factor added a short local search to the available candidates before selection. All settings then used the same contact refinement, reduced-cost fixing, model selection and MIP search. C3 enables both steps used in \texttt{0000}. We construct the standard candidate first in every arm to keep it available under the time limit. Candidate construction counted against the common deadline.
+
+\begin{table}[!htbp]\centering
+\caption{Starting-plan experiment on 74 schedules and three seeds. Time is the mean selection time in seconds. Savings are percentages relative to the standard Karsu candidate. Gap is the final mean optimality gap.}\label{tab:init}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Setting & Time & Selected & Refined & Final & Gap & Proofs\\\midrule
+C0, standard start & 1.553 & 0.000 & 3.550 & 4.123 & 5.103 & 45\\
+C1, extra search only & 1.685 & 5.739 & 5.939 & 6.003 & 3.278 & 45\\
+C2, LP candidate only & 1.558 & 3.038 & 5.072 & 5.316 & 3.947 & 45\\
+C3, full $\texttt{0000}$ & 1.828 & 6.043 & 6.146 & 6.172 & 3.081 & 44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sloppy
+C0 disables both optional candidate steps, C1 enables only the extra local search, C2 enables only the LP candidate, and C3 enables both. In C0, mean savings relative to the standard candidate reached 3.550\% after refinement and 4.123\% at termination. C3 reached 6.172\% and reduced final cost by 2.087\% relative to C0 after common refinement. The schedule-level median was 0.062\%, with 45 schedules improved, 26 tied and three worse. C3 agrees with the historical \texttt{0000} runs on all 222 schedule--seed pairs in proof count, with a mean gap difference of only $-0.0016$ percentage points.
+The LP candidate was strictly selected in 74 of 222 runs when used alone and in 109 runs when combined with the extra search. Six additional C3 runs were ties. The extra local search improved the selected candidate on 69 of 74 schedules, in 204 of 222 blocks without the LP candidate and 207 of 222 blocks with it. Its final effect was smaller because the subsequent MIP and contact refinement removed part of the difference. The mean gap fell from 5.103\% for C0 to 3.081\% for C3. The number of proofs was 45 for C0 and 44 for C3, so the better starting cost did not translate into more proofs under this budget.
+
+The effect is concentrated in the large schedules. On the 18 schedules with 150 flights, C3 reduced final cost by 8.122\% relative to C0 and reduced the gap by 7.863 percentage points. On the remaining 56 schedules, the corresponding cost reduction was 0.147\% and the gap reduction was 0.145 points. The protocol identified this subgroup for exploratory analysis.
+
+\fussy
+\subsection{Incheon with a common starting assignment}\label{sec:icn}
+The three matched formulations began each run with the same feasible cost $U_0$ and analytical bound. None proved optimality. \FC{} returned both starting values in all 60 runs. Class aggregation improved the bound in 18 runs. Zone flows improved it in all 60 (Table~\ref{tab:icn}). Proposition~\ref{prop:zone} establishes equality of the underlying LP optima. The reductions here describe progress under a time limit.
+
+\begin{table}[!htbp]\centering
+\caption{Incheon results over 20 scenarios and three seeds. Model sizes are medians and may be half-integers. The two counts compare the final bound and cost with their shared starting values. Savings and gaps are means in percent.}\label{tab:icn}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Variables & Rows & Bound raised & Cost reduced & Saving & Gap\\\midrule
+FC & 1,576,607 & 53,792.5 & 0 & 0 & 0.000 & 44.81\\
+GC-Flow & 318,829.5 & 24,098 & 18 & 11 & 0.018 & 34.11\\
+MD-RLT & 21,558 & 10,488.5 & 60 & 60 & 0.603 & 4.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap fell by 40.51 percentage points on average. To separate changes in the bound from changes in the feasible plan, we first hold $U_0$ fixed and then substitute the final \MDRLT{} cost $U_M$. With $L_F,L_M$ the final bounds for \FC{} and \MDRLT{}, respectively,
+\[
+ g(U_0,L_F)-g(U_M,L_M)
+ =\underbrace{100(L_M-L_F)/U_0}_{\text{bound at fixed cost}}
+ +\underbrace{100L_M(1/U_M-1/U_0)}_{\text{change in plan at fixed bound}} .
+\]
+The two terms averaged 39.93 and 0.58 points. The mean reduction in walking cost relative to $U_0$ was 0.603\%. Weighting the seven days equally gave a gap difference of 40.56 points and a cost reduction of 0.580\%.
+
+\paragraph{Walking costs by passenger group}
+Against the independently initialized \RFH{}, \MDRLT{} reduced total cost in 52 of 60 paired runs and had positive mean relative savings on 17 of 20 scenarios. In every pair, connecting passengers walked less in aggregate and arriving and departing passengers walked more. Mean transfer savings of 399,441 passenger-distance units exceeded the mean increase of 181,371 for the other two groups combined. The mean net saving was 218,071 units, computed from unrounded values. Total cost rose on Friday at $\pi=0.3$ and $0.5$ and on Sunday at $\pi=0.5$ when averaged over seeds. Figure~\ref{fig:passengers} shows which scenarios reversed the aggregate benefit.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.80\linewidth]{figures/passengers.pdf}
+\caption{Incheon costs relative to \RFH{}. Each point averages three seeds for one scenario. Above the diagonal, transfer savings exceed the additional cost for passengers entering and leaving the airport.}\label{fig:passengers}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion}\label{sec:discussion}
+\subsection{When do tighter bounds help?}
+The paired LPs identify where the choice of flow representation matters. Parallel arms with no remote assignments gave equal LP bounds despite the difference in model size. On opposed arms, charging cross-terminal demand directly strengthened the bound even without remote assignments. On a corridor, the quota limits the number of other remote flights that can accompany any one flight. The clique inequalities impose a related limit on the number of overlapping flights that can occupy nearby gates. Both mechanisms can raise the LP optimum. On the Incheon matrix the gain comes from reducing the cost of representing the same relaxation. Retaining 36 zone pairs per origin allows the solver to make more progress within the planning window.
+
+For a planner, a small gap limits the potential benefit of continuing the search under the chosen objective. It says little about the distribution of walking distances across passengers. In particular, the Incheon results favor connections at a cost to passengers entering or leaving the airport. If the airport has service targets for either group, it can impose separate distance limits or change the weights on the two cost terms.
+
+\subsection{Sensitivity to demand and operating assumptions}
+We use three earlier sets of experiments to examine the scope of the findings. They have separate inputs or objectives and do not enter the rankings in Section~\ref{sec:exp}.
+
+\paragraph{Chronology of transfers}
+Some synthetic arcs link an arrival to an earlier departure. Reversing 27,978 of 122,874 K21 arcs, carrying 39,135 of 171,446 transfer units, leaves each integer cost unchanged by symmetry. It can change the LP by moving demand to another origin. On the 48 reoriented schedules, single-run mean gaps were 1.21\% for \MDRLT{} and 10.28\% for \FC{}. On 24 newly generated schedules with connection times of 30--180 minutes the means were 0.68\% and 7.80\%. The latter experiment changes the demand pattern as well as chronology.
+
+\paragraph{Gate occupancy}
+Extending the occupancy buffer from zero to 20 minutes raised the mean minimum number of remote assignments from 23.125 to 29.25 on eight K21 schedules. On the seven Incheon days at $\pi=0.5$, increasing the buffer from zero to 45 minutes raised the mean number of flights assigned to gates 45--74 from 4.00 to 34.29. The former counts a required minimum. The latter describes the plans found by the solver.
+
+\paragraph{Passenger priorities}
+On the same seven days we varied the transfer weight $\alpha$ in $(1-\alpha)W_{\rm local}+\alpha W_{\rm transfer}$, where $W_{\rm local}$ combines arriving and departing passengers. From $\alpha=0.10$ to $0.90$, mean transfer cost fell from 9.631 to 8.756 million units, while mean local cost rose from 20.728 to 24.731 million. Mean weighted gaps rose from 1.19\% to 30.36\%. These feasible plans illustrate the trade-off without establishing an efficient frontier.
+
+\subsection{Limitations}
+The main timed comparison uses a 60-second budget. A paired 600-second sensitivity run on 24 larger K21 schedules showed lower gaps but no additional proofs, so it tests budget sensitivity without replacing the primary comparison. Relative performance may still change with a different budget or processor contention. The corridor results depend on verified distance identities and terminal eligibility. Airports with aircraft-specific restrictions or irregular walking paths may offer less compression. The Incheon comparison covers seven timetables and one converted representation of demand. It supports comparisons on those shared inputs. Differences in conversion, initialization and hardware limit comparisons with published totals from \citet{li2022} and \citet{karsu2023}. The schedule bootstrap measures variation within the synthetic sample. Generalization to a new airport requires additional layouts and data on feasible connections.
+
+\Needspace{11\baselineskip}
+\section{Conclusion}\label{sec:conclusion}
+A gate-distance matrix can reveal which passenger flows can be combined and which assignment products are useful for enforcing capacity. Across 74 synthetic schedules, the full method reduced the mean gap from 15.49\% for origin-based flows to 2.10\%. In separate single-stage runs with a common start, changing the flow formulation reduced the gap by 8.40 points. Stronger bounds accounted for 7.78 points of that reduction. A separate controlled initialization study reduced final cost by 2.09\% relative to the standard start, mainly on 150-flight schedules. Quota products contributed the largest average gap reduction in the factorial experiment, while clique separation contributed the most additional proofs when the other components were active. On Incheon, zone aggregation preserved the LP optimum and reduced the mean gap by 40.51 percentage points within 60 seconds. Walking cost fell by 0.60\% from the common starting plan. A paired 600-second test on larger K21 schedules reduced gaps for MD-RLT and the main baselines but produced no proofs, so the distinction matters when deciding whether to spend more time on optimization or to reconsider how the objective weights different passenger groups.
+
+\section*{Data and code availability}
+The supplement contains the input identifiers and checksums, run-level outcomes, model settings, the reporting patch and scripts to reconstruct the tables and plots. The main experiments used solver revision \texttt{4ac6809} with the reporting patch on the 234 repeats. The supplement includes the model builders for Section~\ref{sec:control}, the initialization changes for Section~\ref{sec:init}, and the complete paired 600-second records for Table~\ref{tab:t600}. The separate transfer, buffer and weight experiments use archived results from \texttt{3a3f391} and \texttt{faaa60f}. We plan to archive the solver, generators and detailed run records on Zenodo upon publication. The companion repository contains the solver source, generators, 74 synthetic inputs and scripts for reconstructing the numerical tables. The Incheon conversion script reads the original matrices distributed by the data providers. The source of the Incheon data is \citet{li2022}.
+\section*{CRediT authorship contribution statement}
+% ============================================================================
+
+\noindent\textbf{Tuyen Van Kieu:} Conceptualization, Methodology, Software, Formal analysis, Validation, Investigation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\noindent\textbf{Long Duc Nguyen:} Methodology, Software, Validation, Investigation, Writing -- review \& editing.
+
+\noindent\textbf{Khanh Van To:} Conceptualization, Supervision, Formal analysis, Validation, Writing -- review \& editing.
+
+% ============================================================================
+\section*{Declaration of competing interest}
+% ============================================================================
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\appendix
+\renewcommand{\theHtable}{\Alph{section}.\arabic{table}}
+\section{Proofs for the corridor models}\label{app:proofs}
+\subsection{Proof of Proposition~\ref{prop:corridor}}
+\begin{proof}
+For Parts~(1) and (2), consider any feasible integer assignment $x$ with gate $k(i) \in K_i$ for each flight $i$. Symmetry ($d_{k\ell} = d_{\ell k}$) and $d_{aa} = 0$ hold throughout, and McCormick bounds fix $y_{ij} = r_i r_j \in \{0, 1\}$. In opposed-arm mode, direct case analysis over all four binary apron states $(r_i, r_j) \in \{0, 1\}^2$ shows that \eqref{eq:opp_cross_exact} matches $d_{k(i), k(j)}$ for all cross-terminal pairs (including $0 = d_{aa}$ at $(1, 1)$). For each origin flight $i \in I_T$, the same-terminal 1D chain assigns weight $h_{T,t+1} - h_{T,t}$ to cut $t \in \{0, \dots, m_T - 2\}$ with the apron anchored at $h_{T,0}$. Because each flight occupies a single node, the minimum-cost flow from $k(i)$ to destination demands $p_{ij}$ at nodes $k(j)$ routes each unit along the unique shortest path of exact length $|h_{k(i)} - h_{k(j)}|$ at $(0, 0)$, $h_{k(i)} - h_{T,0}$ at $(0, 1)$, $h_{k(j)} - h_{T,0}$ at $(1, 0)$, and $0$ at $(1, 1)$, which summed with $(a_T + h_{T,0})(r_i + r_j - 2 y_{ij})$ equals $d_{k(i), k(j)}$ across all four states. On parallel arms, two contact endpoints incur their separation along the spine and the cross-terminal surcharge when applicable. A single contact endpoint in terminal $S$ incurs $\Delta_h/2+A_S^*=a_S$ in either direction. Two apron endpoints incur zero cost. The network cost plus the displayed charge therefore recovers \eqref{eq:obj}.
+
+For Part~(3)(a), fix $x$ and $r$ with within-terminal transfers only. Each origin $i$ sends total demand $P_i=\sum_j p_{ij}$ with supply $P_i x_{ik}$ at each contact gate and $P_i r_i$ at the apron. Each destination $j$ contributes $p_{ij}x_{j\ell}$ at gate $\ell$ and $p_{ij}r_j$ at the apron. Since $r_i$ is binary, either the whole supply starts at the apron or none of it does. Thus every feasible transport plan has exactly $\sum_j p_{ij}(r_i+r_j-2r_i r_j)$ units with one apron endpoint. The extracted charge per such unit is constant within a terminal, namely $a_T+h_{T,0}$ on opposed arms and $A_T^*$ on parallel arms. McCormick bounds fix $y_{ij}=r_i r_j$. After this charge is removed, residual costs are shortest-path distances on the chain with the apron at its first position or on the Spine-Star network. Routing each gate-pair shipment along a shortest path gives a network flow with the same residual cost. Conversely, removing cycles and decomposing a feasible network flow into paths gives a gate-pair plan of no larger cost, with any supply and demand at the same node matched locally. These two constructions preserve the marginal totals, including the apron demand. Adding the fixed charges proves equality for each origin.
+
+For Part~(3)(b), suppose the terminal is parallel-arm and $r \equiv 0$ (so $y_{ij} = 0$ and $\sum_{\ell \in K_{T(j)}} x_{j\ell} = 1$ for every flight $j$). Because the contact gate sets of the two terminals are disjoint ($K_D \cap K_I = \emptyset$), every feasible \FC{} transport plan for origin $i \in I_T$ ships total cross-terminal flow $\sum_{k \in K_T} \sum_{\ell \in K_{T'}} f_{ik\ell} = \sum_{j \in I_{T'}} p_{ij} \sum_{\ell \in K_{T'}} x_{j\ell} = \sum_{j \in I_{T'}} p_{ij}$ into the opposite terminal $T' \neq T$, contributing the exact constant surcharge $c_{\text{cross}} \sum_{j \in I_{T'}} p_{ij}$ in both \FC{} and the base parallel-arm model. Subtracting this surcharge leaves residual gate-pair cost $|h_k - h_\ell|$ between every contact pair $(k, \ell) \in K_T \times (K_D \cup K_I)$, which depends solely on the shared spine coordinates and equals the shortest-path length on the 1D spine. Projecting any \FC{} flow onto the shared spine coordinates preserves residual cost, and conversely any cycle-free path decomposition of a Spine-Star flow (which has zero apron supply and demand) lifts back to a feasible \FC{} flow of no larger cost by splitting each shipment arriving at coordinate $c$ proportionally between the two terminal gates at coordinate $c$ according to their destination demand shares. Thus the minimum flow costs agree for every feasible fractional $x$ with $r \equiv 0$.
+
+To verify strict separation at $r \equiv 0$ with cross-terminal transfers, consider an opposed-arm instance with gate heights $(0, 1)$ in each terminal, $c_{\text{cross}} = 1$, zero non-transfer costs, two overlapping domestic flights $i, j$, one international flight $k$, and unit transfers $i \to j$ and $i \to k$. Letting $q = x_{i,1}$ (so $x_{j,1} = 1 - q$) and placing $k$ at height $0$, \FC{} pools origin $i$'s supply across $j$ and $k$: at $q = 1/3$ it routes $2/3$ from high to high ($j$), $1/3$ from low to low ($j$), and $1$ from low to $k$ at total LP cost $1$, whereas the opposed-arm LP separates $i \to k$ via \eqref{eq:opp_cross_exact} and attains $\min_q (1 + q + |2q - 1|) = 3/2$ at $q = 1/2$ (both formulations share the integer optimum $2$).
+
+For an example with fractional apron decisions, consider three concurrent same-terminal flights $\{1, 2, 3\}$, two contact gates at heights $(0, 1)$ with entrance costs $(1, 2)$, constant apron distance $a_T = 2$ and entrance cost $4$, $R_T^* = 1$, unit non-transfer demand on flight $2$, and unit transfers $1 \to 2$ and $1 \to 3$. Use the order (low gate, high gate, apron). All three columns have sum one. With $q=x_{1,0}$, the non-transfer cost on flight 2 is $2-x_{2,0}+2r_2\ge 1+q+2r_2$. The net supply at the low gate is $3q-1$. In \FC{} its movement costs at least $|3q-1|$, so the objective is at least $4/3$. This is attained at
+\[
+ x_1=(1,1,1)/3,\quad x_2=(2,1,0)/3,\quad x_3=(0,1,2)/3 .
+\]
+In the parallel network the residual distances equal those on a line with the apron midway between the gates. Replacing the direct gate edge by its equal-length path via the apron gives a routing cost of at least $(|3q-1|+|2-3q-3r_1|)/2$ from the imbalances at the two contact gates. The extra apron charge is at least $1.5(|r_1-r_2|+|r_1-r_3|)$. Since $r_1+r_2+r_3=1$, the sum of absolute differences is at least $(1-3r_2)/2$ when $r_2\le1/3$. Thus $2r_2$ plus the charge is at least $2/3$ for every $r_2$. Together with $1+q+|3q-1|/2\ge4/3$, this gives a bound of two. It is attained at $x_1=(1,1,1)/3$, $x_2=(2,0,1)/3$, $x_3=(0,2,1)/3$ and $y_{ij}=1/3$. Finally, \eqref{eq:rlt_same} forces $y_{ij}=0$. The charge becomes $1.5(1+r_1)$. Using $|2-3q-3r_1|\ge 2-3q-3r_1$ gives the lower bound
+\[
+ 1+q+\tfrac12|3q-1|+\tfrac12(2-3q-3r_1)+1.5(1+r_1)
+ =3.5-\tfrac12q+\tfrac12|3q-1|\ge 10/3.
+\]
+The assignment attaining the \FC{} bound also attains this bound with $y_{ij}=0$.
+\end{proof}
+\subsection{Proof of Theorem~\ref{thm:apron_rlt}}
+\begin{proof}
+Part~(1) follows immediately by multiplying \eqref{eq:apron_quota} by $r_i \in \{0, 1\}$ and applying $r_i^2 = r_i$. For Part~(2), if $r_i = \bar{r}$ for all $i \in I_T$ and weighted mismatch vanishes, then $r_i + r_j - 2 y_{ij} = 0$ forces $y_{ij} = \bar{r}$ for every edge $\{i, j\} \in E_T$. Summing over the neighborhood $N_{G_T}(i)$ of a vertex $i$ with $\deg_{G_T}(i) > R_T^* - 1$ gives
+\begin{equation*}
+    \deg_{G_T}(i)\bar{r} = \sum_{j \in N_{G_T}(i)} y_{ij} \le \sum_{j \in I_T \setminus \{i\}} y_{ij} = (R_T^* - 1)\bar{r},
+\end{equation*}
+a contradiction since $\bar{r} > 0$. In addition, the unweighted mismatch incident to vertex $i$ satisfies
+\begin{equation*}
+    \sum_{j \in N_{G_T}(i)} (r_i + r_j - 2 y_{ij}) = 2 \deg_{G_T}(i) \bar{r} - 2 \sum_{j \in N_{G_T}(i)} y_{ij} \ge 2\bigl(\deg_{G_T}(i) - R_T^* + 1\bigr)\bar{r} > 0.
+\end{equation*}
+For Part~(3), on $C_6$ with $R_T^* = 3$ and $r_i = 1/2$, each vertex has two incident cycle edges of value $1/2$ and three chords of value $0$, satisfying \eqref{eq:rlt_same} with zero mismatch while violating \eqref{eq:pad1} by $y_{uv} + y_{vw} - y_{uw} - r_v = 1/2 + 1/2 - 0 - 1/2 = +1/2$ at every consecutive triple $(u, v, w)$. To prove the fractional LP lower bound $2$, partition the $\binom{6}{2} = 15$ unordered pairs of $C_6$ into the 6 cycle edges (total $y$-sum $A$), 6 distance-2 chords (sum $B$), and 3 diameters (sum $C$). Summing \eqref{eq:rlt_same} over all six vertices gives $2A + 2B + 2C = 6 \cdot (2 \cdot \tfrac{1}{2}) = 6$, so $A + B + C = 3$. Since $C \ge 0$, we have $B \le 3 - A$. Summing the six inequalities \eqref{eq:pad1} centered at each vertex of $C_6$ yields $2A - B \le \sum_{v=1}^6 r_v = 3$. Substituting $B \le 3 - A$ gives $3A - 3 \le 2A - B \le 3$, hence $A \le 2$. Total unweighted mismatch along $C_6$ therefore satisfies $\sum_{\{u,v\} \in E(C_6)} (r_u + r_v - 2 y_{uv}) = 6 - 2A \ge 2$, which is attained by the uniform average of the six integer assignments placing three consecutive vertices on the apron.
+\end{proof}
+\subsection{Proof of Theorem~\ref{thm:clique_rlt}}
+\begin{proof}
+For Part~(1), at most $m_T - 1 - t$ gates lie strictly right of cut $t$, so $\sum_{j \in Q} R_{j,t} \le m_T - 1 - t$. Multiplying by $R_{i,t} \in \{0, 1\}$ and using $R_{i,t}^2 = R_{i,t}$ yields \eqref{eq:rlt_right}.
+
+For Part~(2), at most $t + 1$ gates lie at or left of cut $t$, so $\sum_{j \in Q} L_{j,t} \le t + 1$. Rather than introducing new variables for $L_{i,t} L_{j,t}$, we verify \eqref{eq:rlt_left} directly over the three mutually exclusive binary states of flight $i \in Q$ (since $L_{i,t} + R_{i,t} + r_i = 1$):
+\begin{itemize}
+    \item \emph{Case $L_{i,t} = 1$ ($R_{i,t} = r_i = 0$):} Here $z_{ij}^t = R_{i,t} R_{j,t} = 0$ and $y_{ij} = r_i r_j = 0$ for all $j \in Q \setminus \{i\}$. Since $R_{j,t} + r_j = 1 - L_{j,t}$, the left-hand side of \eqref{eq:rlt_left} equals
+    \begin{equation*}
+        -\sum_{j \in Q \setminus \{i\}} (1 - L_{j,t}) = \sum_{j \in Q \setminus \{i\}} L_{j,t} - (|Q| - 1) \le t - (|Q| - 1) = t + 1 - |Q|,
+    \end{equation*}
+    matching the right-hand side because at most $t$ other flights in $Q$ fit in the $t$ remaining gates left of cut $t$.
+    \item \emph{Case $R_{i,t} = 1, r_i = 0$ ($L_{i,t} = 0$):} Here $z_{ij}^t = R_{j,t}$ and $y_{ij} = 0$, so the left-hand side reduces to $-\sum_{j \in Q \setminus \{i\}} r_j \le 0$, matching the right-hand side $0$.
+    \item \emph{Case $r_i = 1, R_{i,t} = 0$ ($L_{i,t} = 0$):} Here $z_{ij}^t = 0$ and $y_{ij} = r_j$, so the left-hand side reduces to $-\sum_{j \in Q \setminus \{i\}} R_{j,t} \le 0$, matching the right-hand side $0$.
+\end{itemize}
+Hence \eqref{eq:rlt_left} holds for every feasible integer assignment without requiring any bilinear variable beyond $(z_{ij}^t, y_{ij})$.
+
+For Part~(3), each of the first three gates carries total mass one. For each pair, set $w_{ij,kk}=1/3$ at these gates and all other pair flows to zero. This coupling satisfies both marginals at zero cost. At cut $t=1$ it gives $R_{i,1}=1/3$ and $z_{ij}^1=1/3$. The left side of \eqref{eq:rlt_left} is zero, whereas the right side is $(2-3)(2/3)=-2/3$. The violation is therefore $2/3$. With the same assignment marginals the inequality forces $\sum_{j\ne i}z_{ij}^1\le 0$. Nonnegativity then implies a positive crossing cost on each pair.
+\end{proof}
+
+\begin{remark}
+The left-side inequality \eqref{eq:rlt_left} also separates fractional points when same-gate diagonal pairs ($k = \ell$) are forbidden for overlapping flights and every right-side inequality \eqref{eq:rlt_right} holds. Consider three overlapping flights on five equally spaced gates at heights $0,1,2,3,4$ with $r_i = 0$, zero non-transfer demand, and unit transfer on every pair. Setting off-diagonal flows $w_{ij,01} = w_{ij,10} = 1/3$ and $w_{ij,23} = w_{ij,32} = 1/6$ for every pair yields feasible marginals $x_i = (1/3, 1/3, 1/6, 1/6, 0)$ with gate occupancy sums at most $1$ and satisfies \eqref{eq:rlt_right} at all cuts $t \in \{0,1,2,3\}$, yet at $t = 1$ gives $R_{i,1} = z_{ij}^1 = 1/3$ so \eqref{eq:rlt_left} requires $0 \le -2/3$, a violation of $+2/3$ (verified by exact rational arithmetic in \texttt{supplement/check\_clique.py}).
+
+Conversely, point separation need not increase the LP optimum. Consider four overlapping flights $A,B,C,D$ on four gates with heights $0,1,2,3$, a single unit of demand from $A$ to $B$, no other demand and no apron assignments. Set $x_A=x_B=(0,1/2,1/2,0)$ and $x_C=x_D=(1/2,0,0,1/2)$. For cuts $t=0,1,2$, respectively, use equally likely right-side sets $(ABC,ABD)$, $(AB,CD)$ and $(C,D)$, where letters denote the flights in a set. For each cut let $z_{ij}^t$ be the probability that both flights lie in its right-side set. These cut-specific distributions give the required marginals and satisfy both capacity inequalities. Since $z_{AB}^t=R_{A,t}=R_{B,t}$ at every cut, the crossing cost is zero. The base four-index LP also admits zero cost by diagonal coupling. The integer optimum is one.
+\end{remark}
+\subsection{Proof of Proposition~\ref{prop:fixing}}
+\begin{proof}
+At an optimal basis, moving a nonbasic variable from its lower bound 0 to 1 contributes $\bar c_i\ge0$ to the objective change. Moving from its upper bound 1 to 0 contributes $-\bar c_i\ge0$. All other nonbasic contributions are nonnegative, proving the flip bound.
+
+Every strict improvement costs at most $U-1$ by integrality. Initially $M_1$ contains all such assignments. Each excluded branch is infeasible or costs more than $U-1$, so by induction all improvements survive Stage~1, even if some assignments of cost $U$ are lost. A violated residual quota leaves no improvement, as does an infeasible reduced MIP. Applying the lower-bound argument at zero in $M_2$ proves Part~2.
+
+If $W^*<U$, an optimum survives both passes. The root bounds and the reduced MIP bound therefore apply to it, and integrality permits rounding up. If $W^*=U$, capping the result at $U$ suffices. Conditional probe bounds apply only inside their branches.
+\end{proof}
+
+\section{Other symmetric distance matrices}\label{app:metric}
+The following fallback is available for verified metrics outside the corridor and zone families. None of the 94 inputs required it.
+\begin{proposition}[A graph for the residual distances]
+\label{prop:backbone}
+Let $D \in \mathbb{Z}_{\ge 0}^{(q+1) \times (q+1)}$ be a symmetric zero-diagonal metric on $V=\{1,\ldots,q\}\cup\{a\}$, with $q\ge2$ contact classes and one apron class $a$. Define the largest nonnegative \emph{integer} apron weight preserving the triangle inequalities and strictly positive off-diagonal distances by
+\begin{equation}
+    A^* = \left\lfloor \max\left(0,\; \min\left\{\min_{c \neq a} D_{c,a} - 1,\; \min_{\substack{c_1 < c_2 \\ c_1, c_2 \neq a}} \frac{D_{c_1,a} + D_{c_2,a} - D_{c_1,c_2}}{2}\right\}\right) \right\rfloor. \label{eq:astar}
+\end{equation}
+Then the residual matrix $D^{\text{res}}$ obtained by subtracting $A^*$ from each off-diagonal entry incident to $a$ retains $D^{\text{res}}_{aa}=0$. It is a metric with $D^{\text{res}}_{uv} \ge 1 > 0$ for all $u \neq v$, and the minimal subgraph $H = (V, E_H)$ retaining only edges $\{u, v\}$ satisfying the strict triangle inequality $D^{\text{res}}_{uv} < D^{\text{res}}_{uw} + D^{\text{res}}_{wv}$ for all $w \notin \{u, v\}$ reproduces $D^{\text{res}}$ identically via all-pairs shortest paths. With the apron term restored, minimum-cost flows on $H$ recover the original transfer cost of every integer assignment.
+\end{proposition}
+
+\begin{proof}
+A contact--apron edge must retain length at least one, giving the first upper bound in \eqref{eq:astar}. The triangle through $a$ requires $2A^*\le D_{c_1,a}+D_{c_2,a}-D_{c_1,c_2}$. In either other orientation the subtraction cancels on both sides. These necessary conditions suffice, and rounding down gives the largest feasible integer.
+
+Every omitted edge $\{u,v\}$ has a witness $w$ with $D^{\rm res}_{uv}=D^{\rm res}_{uw}+D^{\rm res}_{wv}$. Both terms are strictly smaller. Induction on the positive integer distance recovers a path of that length. The triangle inequalities rule out any shorter path. Conversely, every path replacing a retained edge by two or more edges is strictly longer by the strict inequality at its first intermediate vertex. Thus every retained edge is necessary.
+
+To recover the original walking cost, use both orientations of every retained edge. For each origin $i$, let $P_i=\sum_j p_{ij}$ and let $x_{ic}$ denote assignment to class $c$, including $x_{ia}=r_i$. Set ineligible assignments to zero. Arc flows $0\le f_{i,cv}\le P_i$ satisfy
+\[
+ \sum_{v:\{c,v\}\in E_H}(f_{i,cv}-f_{i,vc})
+ = P_i x_{ic}-\sum_j p_{ij}x_{jc}\qquad(c\in V).
+\]
+For an integer assignment all supply is at one class. Routing each demand on a shortest path attains the sum of residual pair costs. Conversely, any feasible flow decomposes into paths to these destinations and cycles of nonnegative cost, so it cannot cost less. Add to the minimum flow cost
+\[
+ A^*\sum_{(i,j)\in E}p_{ij}(r_i+r_j-2y_{ij}).
+\]
+The factor equals one for exactly one apron endpoint and zero otherwise. It restores precisely the amount removed from each distance. The local terms in \eqref{eq:obj} are unchanged.
+\end{proof}
+
+With fewer than two contact classes the implementation takes $A^*=0$.
+The formulation uses two directed flow variables per retained edge and origin, hence $O(n|E_H|)$ flow variables. If $|E_H|=O(m)$, this is $O(nm)$. A tree metric alone does not guarantee sparsity. Consider $m$ gates joined by unit edges to a common unrepresented hub, with a unit edge from the first gate to the apron. Here $A^*=0$. Every pair of gates has distance two and no other gate lies on its shortest path. The graph on the represented nodes retains $\binom{m}{2}+1$ edges, including the apron edge.
+
+\section{Analytical lower bound}\label{app:bound}
+Write $\alpha_i=\min_{k\in K_i}c_{ik}$. Minimizing each cost term separately gives
+\begin{equation*}
+    \text{LB}_{\text{ind}} = \sum_{i \in I} \alpha_i + \sum_{(i, j) \in E} p_{ij} \min_{(k, \ell)\text{ compat.}} d_{k\ell},
+\end{equation*}
+where compatibility excludes $k = \ell$ on finite-capacity gates when $i$ and $j$ overlap (and any forbidden pairs of assignments). For every simultaneous flight set $A$ at distinct arrival epochs, form a bipartite assignment matrix with one column for each finite-capacity contact gate and $|A|$ identical columns representing the unlimited-capacity apron stand $a$ whenever $a$ is admissible for at least one flight in $A$. Replacing $\sum_{i \in A} \alpha_i$ by the exact minimum one-to-one matching cost $M(A)$ of flights in $A$ to these gate columns yields the time-slice matching lower bound
+\begin{equation*}
+    \text{LB}_{\text{ts}} = \max\Bigl\{\text{LB}_{\text{ind}},\; \max_{A}\bigl(\text{LB}_{\text{ind}} + M(A) - \sum_{i \in A} \alpha_i\bigr)\Bigr\}.
+\end{equation*}
+For synthetic schedules, $\mathrm{LB}_{\rm an}$ is the maximum of $\mathrm{LB}_{\rm ts}$, the root bound of \citet{karsu2021} and the sum of independent transfer minima and minimum non-transfer costs under the terminal quotas. On Incheon we use $\mathrm{LB}_{\rm an}=\mathrm{LB}_{\rm ts}$.
+
+\setcounter{table}{0}
+\section{Time audit and replacement rule}\label{app:time}
+The runner received 4,788 of the first 4,902 results by the deadline. Of 114 late returns, 96 met the internal limit. None was a proof. Both Lagrangian implementations returned late on one K21 schedule (generator seed 1032) and on all twelve 100- and 150-flight Sim38 schedules. \FC{} and \OKMIP{} also returned late on all six 150-flight Sim38 schedules.
+
+The repeat batch omits optional gate-pair counts and a duplicate bound calculation during reporting. It uses the same hardware class, seeds and time allowances. Table~\ref{tab:time} summarizes the original and replacement process times. Every repeat finished in under 57.495 seconds. All 234 costs matched their original values. Five \MDRLT{} and eleven \OKLRSG{} bounds changed. We retain the repeats even when a bound weakened.
+
+\begin{table}[!htbp]\centering
+\caption{Process times in seconds on the 13 schedules selected for a repeat. Each row compares 39 runs in each batch. No repeat was late.}\label{tab:time}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Original late & Original median & Repeat median & Repeat maximum\\\midrule
+MD-RLT & 0 & 50.229 & 50.226 & 50.470\\
+FC & 18 & 57.831 & 52.697 & 52.720\\
+OK-MIP & 18 & 58.239 & 53.122 & 53.784\\
+OK-LR-SG & 39 & 62.104 & 53.419 & 53.685\\
+OK-LR-B & 39 & 62.001 & 53.459 & 53.700\\
+RFH & 0 & 56.515 & 53.166 & 57.494\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Restricting the original batch to the 47 K21 schedules with timely results for every method and seed gives mean gaps of 1.22\%, 10.97\% and 36.35\% for \MDRLT{}, \FC{} and \OKMIP{}. On Sim38 this restriction leaves only the six smallest schedules. In the repeat batch alone, the same three methods averaged 6.39\%, 36.26\% and 59.71\% across the 13 affected schedules. This selection by elapsed time limits what we can infer about speed on other inputs.
+
+\setcounter{table}{0}
+\section{Full factorial results}\label{app:matrix}
+Table~\ref{tab:matrix} lists all configurations. The supplement reports schedule-level effects and their averages by quota and dataset.
+
+\begin{table}[!htbp]\centering
+\caption{Configurations on the original 222 schedule--seed pairs. In ATCP, a one enables quota products, triangles, clique separation or probing, respectively. The column labelled All counts schedules proved at all seeds. Gap is the mean in percent. The $M_2$ columns count runs using the detailed model.}\label{tab:matrix}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}crrrr@{\hspace{2em}}crrrr@{}}
+\toprule
+\multicolumn{5}{c}{With quota products}&\multicolumn{5}{c}{Without quota products}\\
+\cmidrule(r){1-5}\cmidrule(l){6-10}
+ATCP & Proofs & All & Gap & $M_2$ & ATCP & Proofs & All & Gap & $M_2$\\\midrule
+\texttt{1111} & 66 & 22 & 2.104 & 148 & \texttt{0111} & 63 & 21 & 2.884 & 133\\
+\texttt{1110} & 52 & 17 & 2.137 & 120 & \texttt{0110} & 51 & 17 & 2.834 & 120\\
+\texttt{1101} & 44 & 14 & 2.486 & 148 & \texttt{0101} & 44 & 14 & 3.145 & 133\\
+\texttt{1100} & 44 & 14 & 2.503 & 120 & \texttt{0100} & 44 & 14 & 3.156 & 120\\
+\texttt{1011} & 66 & 22 & 2.250 & 148 & \texttt{0011} & 63 & 21 & 2.753 & 134\\
+\texttt{1010} & 52 & 17 & 2.339 & 120 & \texttt{0010} & 51 & 17 & 2.748 & 120\\
+\texttt{1001} & 44 & 14 & 2.621 & 148 & \texttt{0001} & 44 & 14 & 3.101 & 134\\
+\texttt{1000} & 44 & 14 & 2.686 & 120 & \texttt{0000} & 44 & 14 & 3.079 & 120\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+\setlength{\bibsep}{3pt}
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

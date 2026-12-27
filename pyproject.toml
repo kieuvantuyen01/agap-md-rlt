@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agap-sat"
+version = "0.1.0"
+description = "Exact MIP, Lagrangian, SAT, and MaxSAT models for airport gate assignment"
+requires-python = ">=3.10"
+dependencies = ["python-sat==1.9.dev15", "pypblib==0.0.4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "scipy>=1.11"]
+plots = ["matplotlib>=3.7", "numpy>=1.24"]
+bounds = ["scipy>=1.11"]
+mip = ["gurobipy==12.0.3"]
+all = ["scipy>=1.11", "gurobipy==12.0.3"]
+
+[project.scripts]
+agap-sat = "agap_sat.cli:main"
+agap-maxsat = "agap_sat.cli:main"
+agap-evaluate = "agap_sat.evaluation:main"
+agap-benchmark = "agap_sat.benchmark:main"
+agap-generate-k21 = "agap_sat.generator:main"
+agap-paper = "agap_sat.paper:main"
+agap-official-data = "agap_sat.official_data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

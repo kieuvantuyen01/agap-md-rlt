@@ -1,0 +1,251 @@
+\begin{thebibliography}{29}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Babi{\'c} et~al.(1984)Babi{\'c}, Teodorovi{\'c} and
+  To{\v{s}}i{\'c}}]{babic1984}
+\bibinfo{author}{Babi{\'c}, O.}, \bibinfo{author}{Teodorovi{\'c}, D.},
+  \bibinfo{author}{To{\v{s}}i{\'c}, V.}, \bibinfo{year}{1984}.
+\newblock \bibinfo{title}{Aircraft stand assignment to minimize walking}.
+\newblock \bibinfo{journal}{Journal of Transportation Engineering}
+  \bibinfo{volume}{110}, \bibinfo{pages}{55--66}.
+%Type = Article
+\bibitem[{Bihr(1990)}]{bihr1990}
+\bibinfo{author}{Bihr, R.A.}, \bibinfo{year}{1990}.
+\newblock \bibinfo{title}{A conceptual solution to the aircraft gate assignment
+  problem using 0, 1 linear programming}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{19}, \bibinfo{pages}{280--284}.
+%Type = Article
+\bibitem[{Bolat(1999)}]{bolat1999}
+\bibinfo{author}{Bolat, A.}, \bibinfo{year}{1999}.
+\newblock \bibinfo{title}{Assigning arriving flights at an airport to the
+  available gates}.
+\newblock \bibinfo{journal}{Journal of the Operational Research Society}
+  \bibinfo{volume}{50}, \bibinfo{pages}{23--34}.
+%Type = Article
+\bibitem[{Cheng et~al.(2017)Cheng, Gunasekaran, Ho, Kwan and Ng}]{cheng2017}
+\bibinfo{author}{Cheng, C.H.}, \bibinfo{author}{Gunasekaran, A.},
+  \bibinfo{author}{Ho, S.C.}, \bibinfo{author}{Kwan, C.L.},
+  \bibinfo{author}{Ng, T.D.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Hybrid tabu searches for effective airport gate
+  management}.
+\newblock \bibinfo{journal}{International Journal of Operational Research}
+  \bibinfo{volume}{30}, \bibinfo{pages}{484--522}.
+%Type = Article
+\bibitem[{Cheng et~al.(2012)Cheng, Ho and Kwan}]{cheng2012}
+\bibinfo{author}{Cheng, C.H.}, \bibinfo{author}{Ho, S.C.},
+  \bibinfo{author}{Kwan, C.L.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{The use of meta-heuristics for airport gate
+  assignment}.
+\newblock \bibinfo{journal}{Expert Systems with Applications}
+  \bibinfo{volume}{39}, \bibinfo{pages}{12430--12437}.
+%Type = Article
+\bibitem[{Da{\c{s}}(2017)}]{das2017}
+\bibinfo{author}{Da{\c{s}}, G.S.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{New multi objective models for the gate assignment
+  problem}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{109}, \bibinfo{pages}{347--356}.
+%Type = Article
+\bibitem[{Da{\c{s}} et~al.(2020)Da{\c{s}}, Gzara and St{\"u}tzle}]{das2020}
+\bibinfo{author}{Da{\c{s}}, G.S.}, \bibinfo{author}{Gzara, F.},
+  \bibinfo{author}{St{\"u}tzle, T.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{A review on airport gate assignment problems:
+  {Single} versus multi objective approaches}.
+\newblock \bibinfo{journal}{Omega} \bibinfo{volume}{92},
+  \bibinfo{pages}{102146}.
+%Type = Article
+\bibitem[{Dell'Orco et~al.(2017)Dell'Orco, Marinelli and
+  Altieri}]{dellorco2017}
+\bibinfo{author}{Dell'Orco, M.}, \bibinfo{author}{Marinelli, M.},
+  \bibinfo{author}{Altieri, M.G.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Solving the gate assignment problem through the fuzzy
+  bee colony optimization}.
+\newblock \bibinfo{journal}{Transportation Research Part C: Emerging
+  Technologies} \bibinfo{volume}{80}, \bibinfo{pages}{424--438}.
+%Type = Article
+\bibitem[{Deng et~al.(2017)Deng, Zhao, Yang, Xiong, Sun and Li}]{deng2017}
+\bibinfo{author}{Deng, W.}, \bibinfo{author}{Zhao, H.}, \bibinfo{author}{Yang,
+  X.}, \bibinfo{author}{Xiong, J.}, \bibinfo{author}{Sun, M.},
+  \bibinfo{author}{Li, B.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Study on an improved adaptive {PSO} algorithm for
+  solving multi-objective gate assignment}.
+\newblock \bibinfo{journal}{Applied Soft Computing} \bibinfo{volume}{59},
+  \bibinfo{pages}{288--302}.
+%Type = Article
+\bibitem[{Ding et~al.(2005)Ding, Lim, Rodrigues and Zhu}]{ding2005}
+\bibinfo{author}{Ding, H.}, \bibinfo{author}{Lim, A.},
+  \bibinfo{author}{Rodrigues, B.}, \bibinfo{author}{Zhu, Y.},
+  \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{The over-constrained airport gate assignment
+  problem}.
+\newblock \bibinfo{journal}{Computers \& Operations Research}
+  \bibinfo{volume}{32}, \bibinfo{pages}{1867--1880}.
+%Type = Article
+\bibitem[{Dorndorf et~al.(2007)Dorndorf, Drexl, Nikulin and
+  Pesch}]{dorndorf2007}
+\bibinfo{author}{Dorndorf, U.}, \bibinfo{author}{Drexl, A.},
+  \bibinfo{author}{Nikulin, Y.}, \bibinfo{author}{Pesch, E.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Flight gate scheduling: {State-of-the-art} and recent
+  developments}.
+\newblock \bibinfo{journal}{Omega} \bibinfo{volume}{35},
+  \bibinfo{pages}{326--334}.
+%Type = Article
+\bibitem[{Dorndorf et~al.(2008)Dorndorf, Jaehn and Pesch}]{dorndorf2008}
+\bibinfo{author}{Dorndorf, U.}, \bibinfo{author}{Jaehn, F.},
+  \bibinfo{author}{Pesch, E.}, \bibinfo{year}{2008}.
+\newblock \bibinfo{title}{Modelling robust flight-gate scheduling as a clique
+  partitioning problem}.
+\newblock \bibinfo{journal}{Transportation Science} \bibinfo{volume}{42},
+  \bibinfo{pages}{292--301}.
+%Type = Article
+\bibitem[{Erdo{\u{g}}an and Tansel(2007)}]{erdogan2007}
+\bibinfo{author}{Erdo{\u{g}}an, G.}, \bibinfo{author}{Tansel, B.},
+  \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{A branch-and-cut algorithm for quadratic assignment
+  problems based on linearizations}.
+\newblock \bibinfo{journal}{Computers \& Operations Research}
+  \bibinfo{volume}{34}, \bibinfo{pages}{1085--1106}.
+%Type = Article
+\bibitem[{Haghani and Chen(1998)}]{haghani1998}
+\bibinfo{author}{Haghani, A.}, \bibinfo{author}{Chen, M.C.},
+  \bibinfo{year}{1998}.
+\newblock \bibinfo{title}{Optimizing gate assignments at airport terminals}.
+\newblock \bibinfo{journal}{Transportation Research Part A: Policy and
+  Practice} \bibinfo{volume}{32}, \bibinfo{pages}{437--454}.
+%Type = Article
+\bibitem[{Karsu et~al.(2021)Karsu, Azizo{\u{g}}lu and Alanl{\i}}]{karsu2021}
+\bibinfo{author}{Karsu, {\"O}.}, \bibinfo{author}{Azizo{\u{g}}lu, M.},
+  \bibinfo{author}{Alanl{\i}, K.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Exact and heuristic solution approaches for the
+  airport gate assignment problem}.
+\newblock \bibinfo{journal}{Omega} \bibinfo{volume}{103},
+  \bibinfo{pages}{102422}.
+%Type = Article
+\bibitem[{Karsu and Solyal{\i}(2023)}]{karsu2023}
+\bibinfo{author}{Karsu, {\"O}.}, \bibinfo{author}{Solyal{\i}, O.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{A new formulation and an effective matheuristic for
+  the airport gate assignment problem}.
+\newblock \bibinfo{journal}{Computers \& Operations Research}
+  \bibinfo{volume}{151}, \bibinfo{pages}{106073}.
+%Type = Article
+\bibitem[{Krishnamoorthy et~al.(2012)Krishnamoorthy, Ernst and
+  Baatar}]{krishnamoorthy2012}
+\bibinfo{author}{Krishnamoorthy, M.}, \bibinfo{author}{Ernst, A.T.},
+  \bibinfo{author}{Baatar, D.}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Algorithms for large scale shift minimisation
+  personnel task scheduling problems}.
+\newblock \bibinfo{journal}{European Journal of Operational Research}
+  \bibinfo{volume}{219}, \bibinfo{pages}{34--48}.
+%Type = Article
+\bibitem[{Li et~al.(2022)Li, Hao and Wu}]{li2022}
+\bibinfo{author}{Li, M.}, \bibinfo{author}{Hao, J.K.}, \bibinfo{author}{Wu,
+  Q.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Learning-driven feasible and infeasible tabu search
+  for airport gate assignment}.
+\newblock \bibinfo{journal}{European Journal of Operational Research}
+  \bibinfo{volume}{302}, \bibinfo{pages}{172--186}.
+%Type = Article
+\bibitem[{Li et~al.(2021)Li, Clarke and Dey}]{li2021}
+\bibinfo{author}{Li, Y.}, \bibinfo{author}{Clarke, J.P.}, \bibinfo{author}{Dey,
+  S.S.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Using submodularity within column generation to solve
+  the flight-to-gate assignment problem}.
+\newblock \bibinfo{journal}{Transportation Research Part C: Emerging
+  Technologies} \bibinfo{volume}{129}, \bibinfo{pages}{103217}.
+%Type = Article
+\bibitem[{Maharjan and Matis(2012)}]{maharjan2012}
+\bibinfo{author}{Maharjan, B.}, \bibinfo{author}{Matis, T.I.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Multi-commodity flow network model of the flight gate
+  assignment problem}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{63}, \bibinfo{pages}{1135--1144}.
+%Type = Article
+\bibitem[{Okur et~al.(2025)Okur, Karsu and Solyal{\i}}]{okur2025}
+\bibinfo{author}{Okur, G.E.}, \bibinfo{author}{Karsu, {\"O}.},
+  \bibinfo{author}{Solyal{\i}, O.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Lagrangian relaxation for airport gate assignment
+  problem}.
+\newblock \bibinfo{journal}{Computers \& Operations Research}
+  \bibinfo{volume}{183}, \bibinfo{pages}{107186}.
+%Type = Article
+\bibitem[{Padberg(1989)}]{padberg1989}
+\bibinfo{author}{Padberg, M.}, \bibinfo{year}{1989}.
+\newblock \bibinfo{title}{The boolean quadric polytope: {Some} characteristics,
+  facets and relatives}.
+\newblock \bibinfo{journal}{Mathematical Programming} \bibinfo{volume}{45},
+  \bibinfo{pages}{139--172}.
+%Type = Article
+\bibitem[{{\c{S}}eker and Noyan(2012)}]{seker2012}
+\bibinfo{author}{{\c{S}}eker, M.}, \bibinfo{author}{Noyan, N.},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Stochastic optimization models for the airport gate
+  assignment problem}.
+\newblock \bibinfo{journal}{Transportation Research Part E: Logistics and
+  Transportation Review} \bibinfo{volume}{48}, \bibinfo{pages}{438--459}.
+%Type = Article
+\bibitem[{Sherali and Adams(1990)}]{sherali1990}
+\bibinfo{author}{Sherali, H.D.}, \bibinfo{author}{Adams, W.P.},
+  \bibinfo{year}{1990}.
+\newblock \bibinfo{title}{A hierarchy of relaxations between the continuous and
+  convex hull representations for zero-one programming problems}.
+\newblock \bibinfo{journal}{SIAM Journal on Discrete Mathematics}
+  \bibinfo{volume}{3}, \bibinfo{pages}{411--430}.
+%Type = Article
+\bibitem[{Wang et~al.(2022)Wang, Allignol, Barnier, Gondran, Gotteland and
+  Mancel}]{wang2022}
+\bibinfo{author}{Wang, R.}, \bibinfo{author}{Allignol, C.},
+  \bibinfo{author}{Barnier, N.}, \bibinfo{author}{Gondran, A.},
+  \bibinfo{author}{Gotteland, J.B.}, \bibinfo{author}{Mancel, C.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{A new multi-commodity flow model to optimize the
+  robustness of the gate allocation problem}.
+\newblock \bibinfo{journal}{Transportation Research Part C: Emerging
+  Technologies} \bibinfo{volume}{136}, \bibinfo{pages}{103491}.
+%Type = Article
+\bibitem[{Xu et~al.(2017)Xu, Zhang, Xiao and Wang}]{xu2017}
+\bibinfo{author}{Xu, L.}, \bibinfo{author}{Zhang, C.}, \bibinfo{author}{Xiao,
+  F.}, \bibinfo{author}{Wang, F.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{A robust approach to airport gate assignment with a
+  solution-dependent uncertainty budget}.
+\newblock \bibinfo{journal}{Transportation Research Part B: Methodological}
+  \bibinfo{volume}{105}, \bibinfo{pages}{458--478}.
+%Type = Article
+\bibitem[{Yu and Cheng(2025)}]{yu2025}
+\bibinfo{author}{Yu, C.}, \bibinfo{author}{Cheng, M.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Airport gate reassignment with transfer connections}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{207}, \bibinfo{pages}{111317}.
+%Type = Article
+\bibitem[{Yu et~al.(2016)Yu, Zhang and Lau}]{yu2016}
+\bibinfo{author}{Yu, C.}, \bibinfo{author}{Zhang, D.}, \bibinfo{author}{Lau,
+  H.Y.K.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{MIP}-based heuristics for solving robust gate
+  assignment problems}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{93}, \bibinfo{pages}{171--191}.
+%Type = Article
+\bibitem[{Zhang et~al.(2025)Zhang, Ng, Jin, Sun and Qin}]{zhang2025}
+\bibinfo{author}{Zhang, C.}, \bibinfo{author}{Ng, K.K.H.},
+  \bibinfo{author}{Jin, Z.}, \bibinfo{author}{Sun, X.}, \bibinfo{author}{Qin,
+  Y.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Risk-averse two-stage stochastic programming model
+  for gate assignment problem under arrival time uncertainty}.
+\newblock \bibinfo{journal}{Computers \& Industrial Engineering}
+  \bibinfo{volume}{207}, \bibinfo{pages}{111269}.
+
+\end{thebibliography}

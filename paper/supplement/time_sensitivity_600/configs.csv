@@ -1,0 +1,7 @@
+﻿config,standard,factorial,block,apron_rlt,triangle,clique_sep,probing,runner,arguments
+karsu23_fc,1,1,synthetic,,,,,cli,--method karsu23-mip --profile K21 --threads 1 --timeout 600 --preset karsu23-paper --conflict-form clique
+okur25_mip,1,1,synthetic,,,,,cli,--method okur25-mip --profile K21 --threads 1 --timeout 600 --preset okur25-paper --conflict-form clique
+karsu23_rfh,1,1,synthetic,,,,,cli,--method karsu23-rfh --profile K21 --threads 1 --timeout 600 --preset karsu23-paper --rfh-initial-beta 6
+okur25_sg,1,1,synthetic,,,,,cli,--method okur25-lr --profile K21 --threads 1 --timeout 600 --preset okur25-paper --lr-update subgradient
+okur25_bundle,1,1,synthetic,,,,,cli,--method okur25-lr --profile K21 --threads 1 --timeout 600 --preset okur25-paper --lr-update bundle
+metric_rlt_auto,1,1,synthetic,1,1,1,1,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 600 --contact-mode auto

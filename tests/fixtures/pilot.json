@@ -1,0 +1,411 @@
+{
+  "benchmark": "K21-replica-hard-v1",
+  "generator_version": 1,
+  "split_policy": "seeds 1-6 tuning, 7-8 validation, 9-10 test",
+  "tuning": [
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 1
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 2
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 3
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 4
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 5
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 6
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 1
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 2
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 3
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 4
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 5
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 6
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 1
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 2
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 3
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 4
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 5
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 6
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 1
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 2
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 3
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 4
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 5
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 6
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 1
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 2
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 3
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 4
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 5
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 6
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 1
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 2
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 3
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 4
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 5
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 6
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 1
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 2
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 3
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 4
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 5
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 6
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 1
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 2
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 3
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 4
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 5
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 6
+    }
+  ],
+  "validation": [
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 7
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 8
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 7
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 8
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 7
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 8
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 7
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 8
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 7
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 8
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 7
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 8
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 7
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 8
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 7
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 8
+    }
+  ],
+  "test": [
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 9
+    },
+    {
+      "flights": 30,
+      "load_set": 1,
+      "generator_seed": 10
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 9
+    },
+    {
+      "flights": 30,
+      "load_set": 2,
+      "generator_seed": 10
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 9
+    },
+    {
+      "flights": 50,
+      "load_set": 1,
+      "generator_seed": 10
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 9
+    },
+    {
+      "flights": 50,
+      "load_set": 2,
+      "generator_seed": 10
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 9
+    },
+    {
+      "flights": 100,
+      "load_set": 1,
+      "generator_seed": 10
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 9
+    },
+    {
+      "flights": 100,
+      "load_set": 2,
+      "generator_seed": 10
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 9
+    },
+    {
+      "flights": 150,
+      "load_set": 1,
+      "generator_seed": 10
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 9
+    },
+    {
+      "flights": 150,
+      "load_set": 2,
+      "generator_seed": 10
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+﻿phase,pair,order,method,id,seed,limit_s,limit_basis,threads,sha256
+A,A001,1,FC-Control,opposed_m18_n100_set1_seed3007,1,600,LP optimize,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+A,A001,2,MD-Base,opposed_m18_n100_set1_seed3007,1,600,LP optimize,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+A,A002,1,FC-Control,sim38_n100_set2_seed4011,1,600,LP optimize,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+A,A002,2,MD-Base,sim38_n100_set2_seed4011,1,600,LP optimize,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+A,A003,1,MD-Base,opposed_m18_n50_set2_seed2007,1,600,LP optimize,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+A,A003,2,FC-Control,opposed_m18_n50_set2_seed2007,1,600,LP optimize,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+A,A004,1,FC-Control,opposed_m18_n150_set1_seed2013,1,600,LP optimize,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+A,A004,2,MD-Base,opposed_m18_n150_set1_seed2013,1,600,LP optimize,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+A,A005,1,MD-Base,parallel_m18_n30_set2_seed1006,1,600,LP optimize,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+A,A005,2,FC-Control,parallel_m18_n30_set2_seed1006,1,600,LP optimize,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+A,A006,1,MD-Base,parallel_m18_n150_set2_seed1029,1,600,LP optimize,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+A,A006,2,FC-Control,parallel_m18_n150_set2_seed1029,1,600,LP optimize,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+A,A007,1,MD-Base,parallel_m18_n100_set2_seed1024,1,600,LP optimize,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+A,A007,2,FC-Control,parallel_m18_n100_set2_seed1024,1,600,LP optimize,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+A,A008,1,FC-Control,opposed_m18_n30_set1_seed2002,1,600,LP optimize,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+A,A008,2,MD-Base,opposed_m18_n30_set1_seed2002,1,600,LP optimize,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+A,A009,1,FC-Control,parallel_m18_n150_set1_seed1026,1,600,LP optimize,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+A,A009,2,MD-Base,parallel_m18_n150_set1_seed1026,1,600,LP optimize,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+A,A010,1,FC-Control,sim38_n50_set2_seed4004,1,600,LP optimize,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+A,A010,2,MD-Base,sim38_n50_set2_seed4004,1,600,LP optimize,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+A,A011,1,FC-Control,sim38_n50_set1_seed4001,1,600,LP optimize,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+A,A011,2,MD-Base,sim38_n50_set1_seed4001,1,600,LP optimize,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+A,A012,1,FC-Control,parallel_m18_n30_set1_seed1003,1,600,LP optimize,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+A,A012,2,MD-Base,parallel_m18_n30_set1_seed1003,1,600,LP optimize,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+A,A013,1,FC-Control,parallel_m18_n30_set2_seed1005,1,600,LP optimize,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+A,A013,2,MD-Base,parallel_m18_n30_set2_seed1005,1,600,LP optimize,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+A,A014,1,FC-Control,opposed_m18_n30_set2_seed2004,1,600,LP optimize,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+A,A014,2,MD-Base,opposed_m18_n30_set2_seed2004,1,600,LP optimize,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+A,A015,1,FC-Control,sim38_n50_set2_seed4005,1,600,LP optimize,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+A,A015,2,MD-Base,sim38_n50_set2_seed4005,1,600,LP optimize,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+A,A016,1,FC-Control,sim38_n50_set1_seed4003,1,600,LP optimize,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+A,A016,2,MD-Base,sim38_n50_set1_seed4003,1,600,LP optimize,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+A,A017,1,MD-Base,parallel_m18_n50_set2_seed3002,1,600,LP optimize,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+A,A017,2,FC-Control,parallel_m18_n50_set2_seed3002,1,600,LP optimize,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+A,A018,1,MD-Base,parallel_m18_n50_set2_seed1016,1,600,LP optimize,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+A,A018,2,FC-Control,parallel_m18_n50_set2_seed1016,1,600,LP optimize,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+A,A019,1,FC-Control,parallel_m18_n150_set2_seed1030,1,600,LP optimize,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+A,A019,2,MD-Base,parallel_m18_n150_set2_seed1030,1,600,LP optimize,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+A,A020,1,MD-Base,parallel_m18_n50_set2_seed1014,1,600,LP optimize,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+A,A020,2,FC-Control,parallel_m18_n50_set2_seed1014,1,600,LP optimize,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+A,A021,1,MD-Base,opposed_m18_n30_set2_seed2003,1,600,LP optimize,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+A,A021,2,FC-Control,opposed_m18_n30_set2_seed2003,1,600,LP optimize,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+A,A022,1,MD-Base,opposed_m18_n100_set1_seed2010,1,600,LP optimize,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+A,A022,2,FC-Control,opposed_m18_n100_set1_seed2010,1,600,LP optimize,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+A,A023,1,FC-Control,opposed_m18_n50_set2_seed3006,1,600,LP optimize,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+A,A023,2,MD-Base,opposed_m18_n50_set2_seed3006,1,600,LP optimize,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+A,A024,1,FC-Control,opposed_m18_n30_set1_seed2001,1,600,LP optimize,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+A,A024,2,MD-Base,opposed_m18_n30_set1_seed2001,1,600,LP optimize,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+A,A025,1,MD-Base,parallel_m18_n50_set2_seed1013,1,600,LP optimize,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+A,A025,2,FC-Control,parallel_m18_n50_set2_seed1013,1,600,LP optimize,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+A,A026,1,MD-Base,sim38_n100_set1_seed4007,1,600,LP optimize,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+A,A026,2,FC-Control,sim38_n100_set1_seed4007,1,600,LP optimize,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+A,A027,1,MD-Base,parallel_m18_n30_set2_seed1008,1,600,LP optimize,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+A,A027,2,FC-Control,parallel_m18_n30_set2_seed1008,1,600,LP optimize,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+A,A028,1,MD-Base,opposed_m18_n100_set2_seed3008,1,600,LP optimize,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+A,A028,2,FC-Control,opposed_m18_n100_set2_seed3008,1,600,LP optimize,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+A,A029,1,FC-Control,sim38_n50_set2_seed4006,1,600,LP optimize,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+A,A029,2,MD-Base,sim38_n50_set2_seed4006,1,600,LP optimize,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+A,A030,1,MD-Base,parallel_m18_n150_set2_seed1032,1,600,LP optimize,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+A,A030,2,FC-Control,parallel_m18_n150_set2_seed1032,1,600,LP optimize,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+A,A031,1,FC-Control,opposed_m18_n50_set1_seed3005,1,600,LP optimize,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+A,A031,2,MD-Base,opposed_m18_n50_set1_seed3005,1,600,LP optimize,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+A,A032,1,MD-Base,opposed_m18_n100_set2_seed2011,1,600,LP optimize,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+A,A032,2,FC-Control,opposed_m18_n100_set2_seed2011,1,600,LP optimize,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+A,A033,1,FC-Control,parallel_m18_n100_set1_seed1019,1,600,LP optimize,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+A,A033,2,MD-Base,parallel_m18_n100_set1_seed1019,1,600,LP optimize,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+A,A034,1,FC-Control,parallel_m18_n150_set1_seed1027,1,600,LP optimize,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+A,A034,2,MD-Base,parallel_m18_n150_set1_seed1027,1,600,LP optimize,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+A,A035,1,FC-Control,parallel_m18_n100_set1_seed3003,1,600,LP optimize,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+A,A035,2,MD-Base,parallel_m18_n100_set1_seed3003,1,600,LP optimize,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+A,A036,1,MD-Base,sim38_n150_set2_seed4018,1,600,LP optimize,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+A,A036,2,FC-Control,sim38_n150_set2_seed4018,1,600,LP optimize,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+A,A037,1,MD-Base,sim38_n100_set2_seed4010,1,600,LP optimize,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+A,A037,2,FC-Control,sim38_n100_set2_seed4010,1,600,LP optimize,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+A,A038,1,FC-Control,parallel_m18_n150_set1_seed1025,1,600,LP optimize,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+A,A038,2,MD-Base,parallel_m18_n150_set1_seed1025,1,600,LP optimize,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+A,A039,1,FC-Control,parallel_m18_n100_set2_seed3004,1,600,LP optimize,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+A,A039,2,MD-Base,parallel_m18_n100_set2_seed3004,1,600,LP optimize,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+A,A040,1,MD-Base,parallel_m18_n30_set1_seed1002,1,600,LP optimize,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+A,A040,2,FC-Control,parallel_m18_n30_set1_seed1002,1,600,LP optimize,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+A,A041,1,MD-Base,parallel_m18_n50_set1_seed1012,1,600,LP optimize,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+A,A041,2,FC-Control,parallel_m18_n50_set1_seed1012,1,600,LP optimize,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+A,A042,1,MD-Base,parallel_m18_n30_set1_seed1001,1,600,LP optimize,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+A,A042,2,FC-Control,parallel_m18_n30_set1_seed1001,1,600,LP optimize,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+A,A043,1,FC-Control,opposed_m18_n150_set1_seed2014,1,600,LP optimize,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+A,A043,2,MD-Base,opposed_m18_n150_set1_seed2014,1,600,LP optimize,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+A,A044,1,MD-Base,opposed_m18_n150_set2_seed2016,1,600,LP optimize,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+A,A044,2,FC-Control,opposed_m18_n150_set2_seed2016,1,600,LP optimize,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+A,A045,1,MD-Base,parallel_m18_n100_set1_seed1020,1,600,LP optimize,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+A,A045,2,FC-Control,parallel_m18_n100_set1_seed1020,1,600,LP optimize,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+A,A046,1,FC-Control,opposed_m18_n100_set2_seed2012,1,600,LP optimize,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+A,A046,2,MD-Base,opposed_m18_n100_set2_seed2012,1,600,LP optimize,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+A,A047,1,FC-Control,parallel_m18_n100_set2_seed1021,1,600,LP optimize,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+A,A047,2,MD-Base,parallel_m18_n100_set2_seed1021,1,600,LP optimize,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+A,A048,1,MD-Base,sim38_n50_set1_seed4002,1,600,LP optimize,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+A,A048,2,FC-Control,sim38_n50_set1_seed4002,1,600,LP optimize,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+A,A049,1,FC-Control,parallel_m18_n50_set1_seed3001,1,600,LP optimize,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+A,A049,2,MD-Base,parallel_m18_n50_set1_seed3001,1,600,LP optimize,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+A,A050,1,FC-Control,parallel_m18_n100_set2_seed1023,1,600,LP optimize,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+A,A050,2,MD-Base,parallel_m18_n100_set2_seed1023,1,600,LP optimize,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+A,A051,1,FC-Control,parallel_m18_n50_set2_seed1015,1,600,LP optimize,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+A,A051,2,MD-Base,parallel_m18_n50_set2_seed1015,1,600,LP optimize,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+A,A052,1,FC-Control,parallel_m18_n100_set2_seed1022,1,600,LP optimize,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+A,A052,2,MD-Base,parallel_m18_n100_set2_seed1022,1,600,LP optimize,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+A,A053,1,MD-Base,opposed_m18_n50_set1_seed2006,1,600,LP optimize,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+A,A053,2,FC-Control,opposed_m18_n50_set1_seed2006,1,600,LP optimize,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+A,A054,1,MD-Base,parallel_m18_n150_set1_seed1028,1,600,LP optimize,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+A,A054,2,FC-Control,parallel_m18_n150_set1_seed1028,1,600,LP optimize,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+A,A055,1,MD-Base,parallel_m18_n150_set2_seed1031,1,600,LP optimize,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+A,A055,2,FC-Control,parallel_m18_n150_set2_seed1031,1,600,LP optimize,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+A,A056,1,FC-Control,parallel_m18_n50_set1_seed1009,1,600,LP optimize,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+A,A056,2,MD-Base,parallel_m18_n50_set1_seed1009,1,600,LP optimize,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+A,A057,1,MD-Base,sim38_n150_set1_seed4013,1,600,LP optimize,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+A,A057,2,FC-Control,sim38_n150_set1_seed4013,1,600,LP optimize,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+A,A058,1,MD-Base,parallel_m18_n30_set2_seed1007,1,600,LP optimize,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+A,A058,2,FC-Control,parallel_m18_n30_set2_seed1007,1,600,LP optimize,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+A,A059,1,MD-Base,sim38_n100_set2_seed4012,1,600,LP optimize,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+A,A059,2,FC-Control,sim38_n100_set2_seed4012,1,600,LP optimize,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+A,A060,1,FC-Control,parallel_m18_n30_set1_seed1004,1,600,LP optimize,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+A,A060,2,MD-Base,parallel_m18_n30_set1_seed1004,1,600,LP optimize,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+A,A061,1,MD-Base,sim38_n150_set2_seed4017,1,600,LP optimize,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+A,A061,2,FC-Control,sim38_n150_set2_seed4017,1,600,LP optimize,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+A,A062,1,MD-Base,opposed_m18_n100_set1_seed2009,1,600,LP optimize,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+A,A062,2,FC-Control,opposed_m18_n100_set1_seed2009,1,600,LP optimize,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+A,A063,1,MD-Base,opposed_m18_n150_set2_seed2015,1,600,LP optimize,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+A,A063,2,FC-Control,opposed_m18_n150_set2_seed2015,1,600,LP optimize,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+A,A064,1,FC-Control,sim38_n150_set1_seed4014,1,600,LP optimize,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+A,A064,2,MD-Base,sim38_n150_set1_seed4014,1,600,LP optimize,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+A,A065,1,FC-Control,sim38_n100_set1_seed4009,1,600,LP optimize,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+A,A065,2,MD-Base,sim38_n100_set1_seed4009,1,600,LP optimize,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+A,A066,1,FC-Control,sim38_n150_set2_seed4016,1,600,LP optimize,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+A,A066,2,MD-Base,sim38_n150_set2_seed4016,1,600,LP optimize,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+A,A067,1,MD-Base,parallel_m18_n50_set1_seed1011,1,600,LP optimize,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+A,A067,2,FC-Control,parallel_m18_n50_set1_seed1011,1,600,LP optimize,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+A,A068,1,FC-Control,parallel_m18_n50_set1_seed1010,1,600,LP optimize,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+A,A068,2,MD-Base,parallel_m18_n50_set1_seed1010,1,600,LP optimize,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+A,A069,1,MD-Base,parallel_m18_n100_set1_seed1017,1,600,LP optimize,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+A,A069,2,FC-Control,parallel_m18_n100_set1_seed1017,1,600,LP optimize,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+A,A070,1,MD-Base,parallel_m18_n100_set1_seed1018,1,600,LP optimize,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+A,A070,2,FC-Control,parallel_m18_n100_set1_seed1018,1,600,LP optimize,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+A,A071,1,FC-Control,sim38_n100_set1_seed4008,1,600,LP optimize,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+A,A071,2,MD-Base,sim38_n100_set1_seed4008,1,600,LP optimize,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+A,A072,1,MD-Base,sim38_n150_set1_seed4015,1,600,LP optimize,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+A,A072,2,FC-Control,sim38_n150_set1_seed4015,1,600,LP optimize,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+A,A073,1,FC-Control,opposed_m18_n50_set2_seed2008,1,600,LP optimize,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+A,A073,2,MD-Base,opposed_m18_n50_set2_seed2008,1,600,LP optimize,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+A,A074,1,MD-Base,opposed_m18_n50_set1_seed2005,1,600,LP optimize,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+A,A074,2,FC-Control,opposed_m18_n50_set1_seed2005,1,600,LP optimize,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B001,1,FC-Control,opposed_m18_n150_set1_seed2013,3,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B001,2,MD-Base,opposed_m18_n150_set1_seed2013,3,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B002,1,MD-Base,sim38_n100_set1_seed4007,1,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B002,2,FC-Control,sim38_n100_set1_seed4007,1,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B003,1,FC-Control,opposed_m18_n30_set2_seed2004,3,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B003,2,MD-Base,opposed_m18_n30_set2_seed2004,3,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B004,1,FC-Control,opposed_m18_n100_set1_seed2009,2,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B004,2,MD-Base,opposed_m18_n100_set1_seed2009,2,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B005,1,FC-Control,parallel_m18_n150_set2_seed1032,2,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B005,2,MD-Base,parallel_m18_n150_set2_seed1032,2,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B006,1,MD-Base,sim38_n50_set2_seed4006,2,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B006,2,FC-Control,sim38_n50_set2_seed4006,2,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B007,1,MD-Base,parallel_m18_n30_set1_seed1004,2,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B007,2,FC-Control,parallel_m18_n30_set1_seed1004,2,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B008,1,FC-Control,sim38_n100_set1_seed4008,1,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B008,2,MD-Base,sim38_n100_set1_seed4008,1,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B009,1,MD-Base,parallel_m18_n150_set2_seed1032,1,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B009,2,FC-Control,parallel_m18_n150_set2_seed1032,1,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B010,1,MD-Base,sim38_n150_set1_seed4014,2,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B010,2,FC-Control,sim38_n150_set1_seed4014,2,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B011,1,FC-Control,parallel_m18_n150_set2_seed1031,2,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B011,2,MD-Base,parallel_m18_n150_set2_seed1031,2,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B012,1,FC-Control,parallel_m18_n100_set1_seed3003,3,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B012,2,MD-Base,parallel_m18_n100_set1_seed3003,3,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B013,1,FC-Control,sim38_n50_set1_seed4001,1,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B013,2,MD-Base,sim38_n50_set1_seed4001,1,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B014,1,FC-Control,opposed_m18_n150_set2_seed2016,2,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B014,2,MD-Base,opposed_m18_n150_set2_seed2016,2,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B015,1,MD-Base,opposed_m18_n100_set2_seed2011,1,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B015,2,FC-Control,opposed_m18_n100_set2_seed2011,1,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B016,1,MD-Base,parallel_m18_n50_set2_seed3002,1,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B016,2,FC-Control,parallel_m18_n50_set2_seed3002,1,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B017,1,FC-Control,parallel_m18_n100_set1_seed1017,2,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B017,2,MD-Base,parallel_m18_n100_set1_seed1017,2,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B018,1,FC-Control,parallel_m18_n150_set2_seed1030,3,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B018,2,MD-Base,parallel_m18_n150_set2_seed1030,3,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B019,1,MD-Base,parallel_m18_n150_set2_seed1032,3,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B019,2,FC-Control,parallel_m18_n150_set2_seed1032,3,60,total per arm,1,090dbd23bb0ef5d0d84a702e8b7e1c4c4d3594575cc2620f177f3a859ac90a90
+B,B020,1,FC-Control,parallel_m18_n100_set1_seed1019,3,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B020,2,MD-Base,parallel_m18_n100_set1_seed1019,3,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B021,1,MD-Base,parallel_m18_n50_set1_seed1010,2,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B021,2,FC-Control,parallel_m18_n50_set1_seed1010,2,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B022,1,MD-Base,opposed_m18_n150_set2_seed2016,3,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B022,2,FC-Control,opposed_m18_n150_set2_seed2016,3,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B023,1,MD-Base,parallel_m18_n50_set1_seed1011,3,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B023,2,FC-Control,parallel_m18_n50_set1_seed1011,3,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B024,1,MD-Base,parallel_m18_n100_set1_seed1017,1,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B024,2,FC-Control,parallel_m18_n100_set1_seed1017,1,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B025,1,MD-Base,opposed_m18_n50_set1_seed2005,3,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B025,2,FC-Control,opposed_m18_n50_set1_seed2005,3,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B026,1,MD-Base,parallel_m18_n30_set2_seed1006,3,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B026,2,FC-Control,parallel_m18_n30_set2_seed1006,3,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B027,1,MD-Base,sim38_n100_set2_seed4011,2,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B027,2,FC-Control,sim38_n100_set2_seed4011,2,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B028,1,FC-Control,parallel_m18_n50_set2_seed1015,1,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B028,2,MD-Base,parallel_m18_n50_set2_seed1015,1,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B029,1,FC-Control,parallel_m18_n100_set2_seed3004,1,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B029,2,MD-Base,parallel_m18_n100_set2_seed3004,1,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B030,1,MD-Base,parallel_m18_n50_set2_seed1013,1,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B030,2,FC-Control,parallel_m18_n50_set2_seed1013,1,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B031,1,MD-Base,sim38_n50_set1_seed4001,2,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B031,2,FC-Control,sim38_n50_set1_seed4001,2,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B032,1,MD-Base,parallel_m18_n50_set2_seed1014,1,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B032,2,FC-Control,parallel_m18_n50_set2_seed1014,1,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B033,1,FC-Control,sim38_n150_set1_seed4013,2,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B033,2,MD-Base,sim38_n150_set1_seed4013,2,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B034,1,FC-Control,sim38_n50_set1_seed4003,1,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B034,2,MD-Base,sim38_n50_set1_seed4003,1,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B035,1,FC-Control,parallel_m18_n50_set1_seed1009,3,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B035,2,MD-Base,parallel_m18_n50_set1_seed1009,3,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B036,1,FC-Control,opposed_m18_n30_set2_seed2003,2,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B036,2,MD-Base,opposed_m18_n30_set2_seed2003,2,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B037,1,FC-Control,opposed_m18_n100_set2_seed3008,2,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B037,2,MD-Base,opposed_m18_n100_set2_seed3008,2,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B038,1,FC-Control,opposed_m18_n50_set2_seed2008,1,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B038,2,MD-Base,opposed_m18_n50_set2_seed2008,1,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B039,1,MD-Base,opposed_m18_n50_set2_seed3006,2,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B039,2,FC-Control,opposed_m18_n50_set2_seed3006,2,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B040,1,FC-Control,parallel_m18_n50_set2_seed3002,2,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B040,2,MD-Base,parallel_m18_n50_set2_seed3002,2,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B041,1,MD-Base,sim38_n150_set2_seed4016,2,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B041,2,FC-Control,sim38_n150_set2_seed4016,2,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B042,1,MD-Base,opposed_m18_n100_set2_seed3008,3,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B042,2,FC-Control,opposed_m18_n100_set2_seed3008,3,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B043,1,FC-Control,sim38_n50_set1_seed4002,2,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B043,2,MD-Base,sim38_n50_set1_seed4002,2,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B044,1,FC-Control,sim38_n50_set2_seed4005,1,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B044,2,MD-Base,sim38_n50_set2_seed4005,1,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B045,1,FC-Control,sim38_n50_set1_seed4001,3,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B045,2,MD-Base,sim38_n50_set1_seed4001,3,60,total per arm,1,2cd73df051afc7f9ed38ebe3539652425810bb40b3151c8673e5a920ec57d62c
+B,B046,1,FC-Control,sim38_n100_set1_seed4008,3,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B046,2,MD-Base,sim38_n100_set1_seed4008,3,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B047,1,MD-Base,parallel_m18_n50_set2_seed1014,3,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B047,2,FC-Control,parallel_m18_n50_set2_seed1014,3,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B048,1,FC-Control,parallel_m18_n50_set2_seed1013,2,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B048,2,MD-Base,parallel_m18_n50_set2_seed1013,2,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B049,1,FC-Control,parallel_m18_n30_set2_seed1008,2,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B049,2,MD-Base,parallel_m18_n30_set2_seed1008,2,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B050,1,MD-Base,opposed_m18_n100_set1_seed3007,2,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B050,2,FC-Control,opposed_m18_n100_set1_seed3007,2,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B051,1,FC-Control,opposed_m18_n150_set1_seed2014,3,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B051,2,MD-Base,opposed_m18_n150_set1_seed2014,3,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B052,1,FC-Control,sim38_n100_set1_seed4009,3,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B052,2,MD-Base,sim38_n100_set1_seed4009,3,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B053,1,MD-Base,parallel_m18_n30_set2_seed1006,1,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B053,2,FC-Control,parallel_m18_n30_set2_seed1006,1,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B054,1,MD-Base,opposed_m18_n50_set1_seed2006,3,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B054,2,FC-Control,opposed_m18_n50_set1_seed2006,3,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B055,1,MD-Base,parallel_m18_n30_set2_seed1008,3,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B055,2,FC-Control,parallel_m18_n30_set2_seed1008,3,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B056,1,FC-Control,opposed_m18_n50_set2_seed2007,2,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B056,2,MD-Base,opposed_m18_n50_set2_seed2007,2,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B057,1,MD-Base,parallel_m18_n50_set1_seed1011,1,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B057,2,FC-Control,parallel_m18_n50_set1_seed1011,1,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B058,1,FC-Control,opposed_m18_n100_set2_seed2012,3,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B058,2,MD-Base,opposed_m18_n100_set2_seed2012,3,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B059,1,FC-Control,opposed_m18_n100_set2_seed2012,1,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B059,2,MD-Base,opposed_m18_n100_set2_seed2012,1,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B060,1,MD-Base,sim38_n150_set1_seed4013,3,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B060,2,FC-Control,sim38_n150_set1_seed4013,3,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B061,1,FC-Control,sim38_n100_set2_seed4010,2,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B061,2,MD-Base,sim38_n100_set2_seed4010,2,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B062,1,MD-Base,sim38_n150_set1_seed4013,1,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B062,2,FC-Control,sim38_n150_set1_seed4013,1,60,total per arm,1,22b942b0fbbc41c83741440353545283c62d4fe6218eb2d299047494d4b24f9e
+B,B063,1,MD-Base,opposed_m18_n100_set1_seed2010,3,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B063,2,FC-Control,opposed_m18_n100_set1_seed2010,3,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B064,1,FC-Control,opposed_m18_n150_set1_seed2013,1,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B064,2,MD-Base,opposed_m18_n150_set1_seed2013,1,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B065,1,FC-Control,sim38_n100_set2_seed4011,1,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B065,2,MD-Base,sim38_n100_set2_seed4011,1,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B066,1,FC-Control,opposed_m18_n50_set1_seed3005,3,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B066,2,MD-Base,opposed_m18_n50_set1_seed3005,3,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B067,1,MD-Base,parallel_m18_n100_set2_seed1022,2,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B067,2,FC-Control,parallel_m18_n100_set2_seed1022,2,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B068,1,FC-Control,sim38_n150_set1_seed4014,1,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B068,2,MD-Base,sim38_n150_set1_seed4014,1,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B069,1,MD-Base,opposed_m18_n100_set2_seed2012,2,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B069,2,FC-Control,opposed_m18_n100_set2_seed2012,2,60,total per arm,1,775de78cf8221f6bb02af0c2690b05fb053fee7584ca27d1ac6d30c02271621f
+B,B070,1,FC-Control,parallel_m18_n150_set1_seed1027,3,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B070,2,MD-Base,parallel_m18_n150_set1_seed1027,3,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B071,1,MD-Base,opposed_m18_n150_set2_seed2015,1,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B071,2,FC-Control,opposed_m18_n150_set2_seed2015,1,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B072,1,FC-Control,opposed_m18_n30_set1_seed2001,3,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B072,2,MD-Base,opposed_m18_n30_set1_seed2001,3,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B073,1,MD-Base,parallel_m18_n50_set1_seed1009,2,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B073,2,FC-Control,parallel_m18_n50_set1_seed1009,2,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B074,1,MD-Base,parallel_m18_n50_set2_seed1013,3,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B074,2,FC-Control,parallel_m18_n50_set2_seed1013,3,60,total per arm,1,50498892b2cc076f866859bd7f507b29af1e3897c1a66f946338c8c52f4cb52b
+B,B075,1,FC-Control,parallel_m18_n100_set2_seed1021,1,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B075,2,MD-Base,parallel_m18_n100_set2_seed1021,1,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B076,1,MD-Base,opposed_m18_n50_set2_seed2008,2,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B076,2,FC-Control,opposed_m18_n50_set2_seed2008,2,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B077,1,MD-Base,parallel_m18_n30_set1_seed1002,1,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B077,2,FC-Control,parallel_m18_n30_set1_seed1002,1,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B078,1,FC-Control,sim38_n150_set2_seed4018,2,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B078,2,MD-Base,sim38_n150_set2_seed4018,2,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B079,1,MD-Base,parallel_m18_n100_set2_seed1021,2,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B079,2,FC-Control,parallel_m18_n100_set2_seed1021,2,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B080,1,FC-Control,opposed_m18_n100_set2_seed2011,2,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B080,2,MD-Base,opposed_m18_n100_set2_seed2011,2,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B081,1,MD-Base,sim38_n50_set1_seed4002,1,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B081,2,FC-Control,sim38_n50_set1_seed4002,1,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B082,1,MD-Base,sim38_n100_set2_seed4012,3,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B082,2,FC-Control,sim38_n100_set2_seed4012,3,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B083,1,FC-Control,opposed_m18_n100_set1_seed3007,3,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B083,2,MD-Base,opposed_m18_n100_set1_seed3007,3,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B084,1,MD-Base,parallel_m18_n150_set1_seed1025,2,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B084,2,FC-Control,parallel_m18_n150_set1_seed1025,2,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B085,1,FC-Control,opposed_m18_n100_set1_seed3007,1,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B085,2,MD-Base,opposed_m18_n100_set1_seed3007,1,60,total per arm,1,7a427dda841ab480c97b5d853b49e7eaf38268ca58a9318f898a612ba8ebc8dd
+B,B086,1,FC-Control,parallel_m18_n30_set1_seed1003,3,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B086,2,MD-Base,parallel_m18_n30_set1_seed1003,3,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B087,1,MD-Base,sim38_n150_set2_seed4017,3,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B087,2,FC-Control,sim38_n150_set2_seed4017,3,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B088,1,FC-Control,opposed_m18_n150_set2_seed2015,2,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B088,2,MD-Base,opposed_m18_n150_set2_seed2015,2,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B089,1,FC-Control,parallel_m18_n30_set1_seed1004,3,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B089,2,MD-Base,parallel_m18_n30_set1_seed1004,3,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B090,1,FC-Control,sim38_n100_set2_seed4011,3,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B090,2,MD-Base,sim38_n100_set2_seed4011,3,60,total per arm,1,702455a8bb9ffeb47c2001a6c4d2dbdd7ab35247731941be1bf66a7f79a5c047
+B,B091,1,FC-Control,opposed_m18_n30_set1_seed2001,1,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B091,2,MD-Base,opposed_m18_n30_set1_seed2001,1,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B092,1,MD-Base,parallel_m18_n30_set2_seed1007,1,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B092,2,FC-Control,parallel_m18_n30_set2_seed1007,1,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B093,1,MD-Base,sim38_n150_set2_seed4018,3,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B093,2,FC-Control,sim38_n150_set2_seed4018,3,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B094,1,MD-Base,opposed_m18_n50_set1_seed2005,1,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B094,2,FC-Control,opposed_m18_n50_set1_seed2005,1,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B095,1,FC-Control,parallel_m18_n50_set1_seed1010,1,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B095,2,MD-Base,parallel_m18_n50_set1_seed1010,1,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B096,1,MD-Base,sim38_n150_set2_seed4018,1,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B096,2,FC-Control,sim38_n150_set2_seed4018,1,60,total per arm,1,99d09cf6700f2f5ca1625eebf41cbdb34443d2ee20c9415c41e860ef8b9aa383
+B,B097,1,FC-Control,parallel_m18_n150_set2_seed1029,2,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B097,2,MD-Base,parallel_m18_n150_set2_seed1029,2,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B098,1,FC-Control,parallel_m18_n30_set1_seed1004,1,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B098,2,MD-Base,parallel_m18_n30_set1_seed1004,1,60,total per arm,1,af0b9069d7fad6e48fa3a0627c7f15b0985ccb5291bdad705438b831de8dc85d
+B,B099,1,FC-Control,parallel_m18_n50_set1_seed1010,3,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B099,2,MD-Base,parallel_m18_n50_set1_seed1010,3,60,total per arm,1,552a20fe05365d2b90a4e6a08b28fb4bc689e2eb453b91a4fd0310eceef1dcd8
+B,B100,1,FC-Control,parallel_m18_n30_set2_seed1007,2,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B100,2,MD-Base,parallel_m18_n30_set2_seed1007,2,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B101,1,FC-Control,sim38_n50_set2_seed4004,1,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B101,2,MD-Base,sim38_n50_set2_seed4004,1,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B102,1,MD-Base,sim38_n100_set2_seed4012,1,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B102,2,FC-Control,sim38_n100_set2_seed4012,1,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B103,1,FC-Control,sim38_n50_set2_seed4005,3,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B103,2,MD-Base,sim38_n50_set2_seed4005,3,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B104,1,MD-Base,sim38_n100_set1_seed4008,2,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B104,2,FC-Control,sim38_n100_set1_seed4008,2,60,total per arm,1,de59afb6202d50eff3ee3854b0cfdf142fe1bf55ab3be1744c7c06c1c97222b6
+B,B105,1,FC-Control,sim38_n150_set1_seed4015,2,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B105,2,MD-Base,sim38_n150_set1_seed4015,2,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B106,1,FC-Control,parallel_m18_n150_set2_seed1030,1,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B106,2,MD-Base,parallel_m18_n150_set2_seed1030,1,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B107,1,MD-Base,opposed_m18_n50_set1_seed2006,1,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B107,2,FC-Control,opposed_m18_n50_set1_seed2006,1,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B108,1,FC-Control,parallel_m18_n100_set2_seed3004,3,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B108,2,MD-Base,parallel_m18_n100_set2_seed3004,3,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B109,1,FC-Control,sim38_n150_set2_seed4016,3,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B109,2,MD-Base,sim38_n150_set2_seed4016,3,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B110,1,MD-Base,opposed_m18_n50_set2_seed2007,1,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B110,2,FC-Control,opposed_m18_n50_set2_seed2007,1,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B111,1,FC-Control,parallel_m18_n100_set2_seed1022,3,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B111,2,MD-Base,parallel_m18_n100_set2_seed1022,3,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B112,1,FC-Control,parallel_m18_n100_set1_seed1018,2,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B112,2,MD-Base,parallel_m18_n100_set1_seed1018,2,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B113,1,FC-Control,parallel_m18_n30_set2_seed1005,1,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B113,2,MD-Base,parallel_m18_n30_set2_seed1005,1,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B114,1,MD-Base,opposed_m18_n100_set1_seed2010,1,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B114,2,FC-Control,opposed_m18_n100_set1_seed2010,1,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B115,1,MD-Base,opposed_m18_n30_set2_seed2003,1,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B115,2,FC-Control,opposed_m18_n30_set2_seed2003,1,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B116,1,MD-Base,sim38_n100_set1_seed4009,2,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B116,2,FC-Control,sim38_n100_set1_seed4009,2,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B117,1,FC-Control,parallel_m18_n30_set2_seed1006,2,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B117,2,MD-Base,parallel_m18_n30_set2_seed1006,2,60,total per arm,1,6724da40651ed9e5ff545dea296cae327e3a750cf0c0b926196b73e9e37034b3
+B,B118,1,MD-Base,opposed_m18_n150_set2_seed2015,3,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B118,2,FC-Control,opposed_m18_n150_set2_seed2015,3,60,total per arm,1,b9b165d8f95ccda8a26e6a37d3d1048aa73eaa8f63509f7d8f4ce8dc91ef0432
+B,B119,1,FC-Control,sim38_n150_set1_seed4014,3,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B119,2,MD-Base,sim38_n150_set1_seed4014,3,60,total per arm,1,dcc7ad75e7944340df11012cf2f1cd947a2c707cb40b7abf18bd36e45f715e05
+B,B120,1,FC-Control,sim38_n150_set2_seed4017,2,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B120,2,MD-Base,sim38_n150_set2_seed4017,2,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B121,1,FC-Control,parallel_m18_n100_set2_seed1023,3,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B121,2,MD-Base,parallel_m18_n100_set2_seed1023,3,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B122,1,MD-Base,sim38_n150_set2_seed4017,1,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B122,2,FC-Control,sim38_n150_set2_seed4017,1,60,total per arm,1,9db12e0d44a5e2bb2dfee89521bb2e7ca2136af355ae1db44bf875df17e09583
+B,B123,1,FC-Control,opposed_m18_n50_set1_seed3005,1,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B123,2,MD-Base,opposed_m18_n50_set1_seed3005,1,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B124,1,MD-Base,parallel_m18_n100_set1_seed1020,3,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B124,2,FC-Control,parallel_m18_n100_set1_seed1020,3,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B125,1,MD-Base,opposed_m18_n30_set2_seed2004,2,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B125,2,FC-Control,opposed_m18_n30_set2_seed2004,2,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B126,1,MD-Base,opposed_m18_n150_set1_seed2013,2,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B126,2,FC-Control,opposed_m18_n150_set1_seed2013,2,60,total per arm,1,317bf8d8da46aa6c6da4c6def4265a0698a14c76a66b75014887deb049189f80
+B,B127,1,FC-Control,sim38_n50_set2_seed4006,3,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B127,2,MD-Base,sim38_n50_set2_seed4006,3,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B128,1,FC-Control,parallel_m18_n30_set1_seed1001,2,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B128,2,MD-Base,parallel_m18_n30_set1_seed1001,2,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B129,1,FC-Control,parallel_m18_n150_set1_seed1026,1,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B129,2,MD-Base,parallel_m18_n150_set1_seed1026,1,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B130,1,FC-Control,parallel_m18_n50_set1_seed3001,1,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B130,2,MD-Base,parallel_m18_n50_set1_seed3001,1,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B131,1,FC-Control,opposed_m18_n50_set1_seed2005,2,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B131,2,MD-Base,opposed_m18_n50_set1_seed2005,2,60,total per arm,1,45c568f87234a66754404f802e1ea191ae92a561596c7d60d8672659d9e9e089
+B,B132,1,MD-Base,parallel_m18_n100_set1_seed1019,2,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B132,2,FC-Control,parallel_m18_n100_set1_seed1019,2,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B133,1,MD-Base,opposed_m18_n50_set2_seed2007,3,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B133,2,FC-Control,opposed_m18_n50_set2_seed2007,3,60,total per arm,1,f4a017ce2615e8588a84e6c0497ec1e6cd8cd0a0efa7bbaaee0dfd8020cdcd3b
+B,B134,1,MD-Base,parallel_m18_n100_set1_seed1018,1,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B134,2,FC-Control,parallel_m18_n100_set1_seed1018,1,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B135,1,FC-Control,parallel_m18_n50_set1_seed1009,1,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B135,2,MD-Base,parallel_m18_n50_set1_seed1009,1,60,total per arm,1,32f47c7b00faee6991fffe15aee0cfeb891b96b6d08cb3adf5488195ea6c6dea
+B,B136,1,FC-Control,parallel_m18_n100_set2_seed1022,1,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B136,2,MD-Base,parallel_m18_n100_set2_seed1022,1,60,total per arm,1,5d61e2a0074f3a7ca69be44b996d1a05f2528ad0d4ed73193d83a1c328c27582
+B,B137,1,FC-Control,opposed_m18_n150_set1_seed2014,1,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B137,2,MD-Base,opposed_m18_n150_set1_seed2014,1,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B138,1,MD-Base,parallel_m18_n150_set1_seed1028,1,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B138,2,FC-Control,parallel_m18_n150_set1_seed1028,1,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B139,1,MD-Base,parallel_m18_n100_set2_seed3004,2,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B139,2,FC-Control,parallel_m18_n100_set2_seed3004,2,60,total per arm,1,4b968b0e66cb96c761bf14d29732dd039fe3b08c36caf064e20fdaf1996f2784
+B,B140,1,MD-Base,parallel_m18_n150_set2_seed1031,1,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B140,2,FC-Control,parallel_m18_n150_set2_seed1031,1,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B141,1,FC-Control,sim38_n50_set2_seed4006,1,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B141,2,MD-Base,sim38_n50_set2_seed4006,1,60,total per arm,1,7e55865b66db9feab2121ab1d753078e5d1a48bc09217fdb0b599851fdcea903
+B,B142,1,MD-Base,parallel_m18_n30_set1_seed1002,3,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B142,2,FC-Control,parallel_m18_n30_set1_seed1002,3,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B143,1,MD-Base,opposed_m18_n100_set1_seed2009,3,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B143,2,FC-Control,opposed_m18_n100_set1_seed2009,3,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B144,1,MD-Base,parallel_m18_n50_set1_seed3001,2,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B144,2,FC-Control,parallel_m18_n50_set1_seed3001,2,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B145,1,FC-Control,parallel_m18_n30_set1_seed1003,1,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B145,2,MD-Base,parallel_m18_n30_set1_seed1003,1,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B146,1,FC-Control,opposed_m18_n30_set2_seed2004,1,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B146,2,MD-Base,opposed_m18_n30_set2_seed2004,1,60,total per arm,1,2f042310b90f0b8a41235d5c94ec56efe9b9160d3f8a1e5cfd44cc701510855a
+B,B147,1,FC-Control,sim38_n50_set1_seed4003,3,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B147,2,MD-Base,sim38_n50_set1_seed4003,3,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B148,1,MD-Base,parallel_m18_n50_set2_seed1016,3,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B148,2,FC-Control,parallel_m18_n50_set2_seed1016,3,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B149,1,MD-Base,opposed_m18_n50_set1_seed3005,2,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B149,2,FC-Control,opposed_m18_n50_set1_seed3005,2,60,total per arm,1,7751656e04c2d362eb373b6ba4873556d867abe7b1d976b7d00c6f00661e7c7e
+B,B150,1,FC-Control,parallel_m18_n150_set1_seed1027,1,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B150,2,MD-Base,parallel_m18_n150_set1_seed1027,1,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B151,1,MD-Base,sim38_n50_set1_seed4002,3,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B151,2,FC-Control,sim38_n50_set1_seed4002,3,60,total per arm,1,154c5a073b05651d9819a47879bab7023a67389c194fd0a34011e5e543da3c22
+B,B152,1,MD-Base,opposed_m18_n30_set1_seed2002,2,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B152,2,FC-Control,opposed_m18_n30_set1_seed2002,2,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B153,1,MD-Base,parallel_m18_n100_set1_seed1020,1,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B153,2,FC-Control,parallel_m18_n100_set1_seed1020,1,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B154,1,MD-Base,sim38_n50_set2_seed4005,2,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B154,2,FC-Control,sim38_n50_set2_seed4005,2,60,total per arm,1,b6c452788248270ca279cc495ebf7acfd81168611a610d9ca8d300e8a935a7d1
+B,B155,1,FC-Control,opposed_m18_n30_set1_seed2002,1,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B155,2,MD-Base,opposed_m18_n30_set1_seed2002,1,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B156,1,MD-Base,opposed_m18_n150_set1_seed2014,2,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B156,2,FC-Control,opposed_m18_n150_set1_seed2014,2,60,total per arm,1,28a7b9bb00c6c44668975ef95faf312e0cc93fdd73965400b764a774adfe7904
+B,B157,1,MD-Base,sim38_n50_set2_seed4004,2,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B157,2,FC-Control,sim38_n50_set2_seed4004,2,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B158,1,MD-Base,parallel_m18_n150_set2_seed1031,3,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B158,2,FC-Control,parallel_m18_n150_set2_seed1031,3,60,total per arm,1,517fff54c4c991d899d94b67d11375d5df0f53586e772c98467cfbe321a57622
+B,B159,1,MD-Base,parallel_m18_n100_set1_seed1017,3,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B159,2,FC-Control,parallel_m18_n100_set1_seed1017,3,60,total per arm,1,3fc613217f98ed7325710a9450a7d2224c2b4f4c5f9f30f595e8e78c9027707f
+B,B160,1,MD-Base,opposed_m18_n150_set2_seed2016,1,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B160,2,FC-Control,opposed_m18_n150_set2_seed2016,1,60,total per arm,1,1c97c71feb2564e0524fa8ef5d11fea4508a17964338fcb13b4c61e8018af81d
+B,B161,1,MD-Base,parallel_m18_n30_set2_seed1008,1,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B161,2,FC-Control,parallel_m18_n30_set2_seed1008,1,60,total per arm,1,33efe5594f398cbf298036601d473057a0ad4188bf8c69374175244cba8b8158
+B,B162,1,MD-Base,parallel_m18_n30_set1_seed1001,3,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B162,2,FC-Control,parallel_m18_n30_set1_seed1001,3,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B163,1,FC-Control,parallel_m18_n100_set1_seed1020,2,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B163,2,MD-Base,parallel_m18_n100_set1_seed1020,2,60,total per arm,1,36d96a432f8aa6b4b483a8e535486dbb118865e5cf4208cbc0ee4382f3108a84
+B,B164,1,FC-Control,parallel_m18_n30_set2_seed1005,3,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B164,2,MD-Base,parallel_m18_n30_set2_seed1005,3,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B165,1,FC-Control,parallel_m18_n100_set2_seed1023,1,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B165,2,MD-Base,parallel_m18_n100_set2_seed1023,1,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B166,1,MD-Base,parallel_m18_n150_set2_seed1029,3,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B166,2,FC-Control,parallel_m18_n150_set2_seed1029,3,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B167,1,FC-Control,opposed_m18_n50_set1_seed2006,2,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B167,2,MD-Base,opposed_m18_n50_set1_seed2006,2,60,total per arm,1,82eb72ad2bb38cc6392b797ad84052040e5e3e933d18ac0666b3b50262e9eae2
+B,B168,1,MD-Base,parallel_m18_n150_set2_seed1030,2,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B168,2,FC-Control,parallel_m18_n150_set2_seed1030,2,60,total per arm,1,94d74df5e2ce76d58d735a44e7cd1020dd90831ae9c7c1a954e576465e2d69bd
+B,B169,1,FC-Control,parallel_m18_n100_set2_seed1021,3,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B169,2,MD-Base,parallel_m18_n100_set2_seed1021,3,60,total per arm,1,e67334fefd93aa629250886b40f4173b6e4a23ad4338416a3bec90e6ec453b0a
+B,B170,1,MD-Base,parallel_m18_n30_set1_seed1001,1,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B170,2,FC-Control,parallel_m18_n30_set1_seed1001,1,60,total per arm,1,e14e7096a7d0a060e0adaca9c8e12e3f3c6e5b508af469e9e9a0a9e7c3f2a02b
+B,B171,1,MD-Base,parallel_m18_n150_set1_seed1028,3,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B171,2,FC-Control,parallel_m18_n150_set1_seed1028,3,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B172,1,MD-Base,parallel_m18_n30_set2_seed1005,2,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B172,2,FC-Control,parallel_m18_n30_set2_seed1005,2,60,total per arm,1,24edcc4a89705ced8e821c8a782b6c21db791a7f445b73b4ea5e8f054efacc47
+B,B173,1,MD-Base,parallel_m18_n30_set2_seed1007,3,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B173,2,FC-Control,parallel_m18_n30_set2_seed1007,3,60,total per arm,1,7c1ddcedd09ae43d5ab2a213995eac56bdfac5a6eb453c00fa25f0b6a140ae64
+B,B174,1,MD-Base,sim38_n150_set1_seed4015,3,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B174,2,FC-Control,sim38_n150_set1_seed4015,3,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B175,1,FC-Control,parallel_m18_n150_set1_seed1026,3,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B175,2,MD-Base,parallel_m18_n150_set1_seed1026,3,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B176,1,MD-Base,parallel_m18_n100_set1_seed3003,2,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B176,2,FC-Control,parallel_m18_n100_set1_seed3003,2,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B177,1,FC-Control,opposed_m18_n30_set1_seed2002,3,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B177,2,MD-Base,opposed_m18_n30_set1_seed2002,3,60,total per arm,1,d78ab480722961de54f440e9de44bae5a0b10a681a27190e7c38d190906072a6
+B,B178,1,MD-Base,parallel_m18_n150_set1_seed1026,2,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B178,2,FC-Control,parallel_m18_n150_set1_seed1026,2,60,total per arm,1,69f2d3ec13adf22fbb8e57ab2a7afec3c27ba91c0aecbedbe1f6d2ddf5ed22e8
+B,B179,1,FC-Control,opposed_m18_n100_set1_seed2010,2,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B179,2,MD-Base,opposed_m18_n100_set1_seed2010,2,60,total per arm,1,f0c3b92b0b3369589f1bd989c4c75a06ef31ef76d1ace3801fe9c7538bdaafdf
+B,B180,1,MD-Base,opposed_m18_n100_set2_seed3008,1,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B180,2,FC-Control,opposed_m18_n100_set2_seed3008,1,60,total per arm,1,3a6d277a985c8fe9f3457208b1277c04b21a84eab75717caa7a7f9005bd33618
+B,B181,1,MD-Base,parallel_m18_n100_set2_seed1024,1,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B181,2,FC-Control,parallel_m18_n100_set2_seed1024,1,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B182,1,MD-Base,parallel_m18_n30_set1_seed1003,2,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B182,2,FC-Control,parallel_m18_n30_set1_seed1003,2,60,total per arm,1,5cf6cd3ec29e475ac67a5b5b940f4b15d808e68b43b3c8ea5474dc1cd93596a0
+B,B183,1,FC-Control,opposed_m18_n50_set2_seed3006,3,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B183,2,MD-Base,opposed_m18_n50_set2_seed3006,3,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B184,1,FC-Control,parallel_m18_n50_set2_seed1014,2,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B184,2,MD-Base,parallel_m18_n50_set2_seed1014,2,60,total per arm,1,e12b0d8e53267f3d99a4117d5cba5b5cfc48eceb7912637630f94b7a1f8d8c28
+B,B185,1,FC-Control,parallel_m18_n150_set1_seed1025,3,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B185,2,MD-Base,parallel_m18_n150_set1_seed1025,3,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B186,1,FC-Control,parallel_m18_n50_set1_seed1011,2,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B186,2,MD-Base,parallel_m18_n50_set1_seed1011,2,60,total per arm,1,ce95fbb15e79bdf43611d314a3b30d6fb4bd2cd9496392ebbdef1a46464d50a8
+B,B187,1,FC-Control,parallel_m18_n100_set1_seed1019,1,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B187,2,MD-Base,parallel_m18_n100_set1_seed1019,1,60,total per arm,1,19b2f41d4fba558337c800ac60492ed36636ac811321fa5a63f51486499ed3f2
+B,B188,1,FC-Control,opposed_m18_n50_set2_seed2008,3,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B188,2,MD-Base,opposed_m18_n50_set2_seed2008,3,60,total per arm,1,bda1467d2ab3ef2531ed1c23e8e22566c4379944b3ce2a0db7c3eb8a81073a83
+B,B189,1,MD-Base,opposed_m18_n30_set2_seed2003,3,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B189,2,FC-Control,opposed_m18_n30_set2_seed2003,3,60,total per arm,1,d98b481389df4c81541f255b5ead8df60411eee161976e3307d2ae8cf5d7e0dd
+B,B190,1,MD-Base,parallel_m18_n50_set2_seed1015,2,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B190,2,FC-Control,parallel_m18_n50_set2_seed1015,2,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B191,1,FC-Control,sim38_n50_set2_seed4004,3,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B191,2,MD-Base,sim38_n50_set2_seed4004,3,60,total per arm,1,b3b5af221a80f3c6251682e93fd74a28c08fbd98fcdc908ba9cc55a89bdaefff
+B,B192,1,FC-Control,parallel_m18_n50_set2_seed1015,3,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B192,2,MD-Base,parallel_m18_n50_set2_seed1015,3,60,total per arm,1,0a7a26e2fb174b2dff689965cf9ce87072a0eb8b5560bc99cb7515d060d4c01f
+B,B193,1,FC-Control,opposed_m18_n50_set2_seed3006,1,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B193,2,MD-Base,opposed_m18_n50_set2_seed3006,1,60,total per arm,1,d7c99771bd447bac0041ca722694545d99f67275298063ffeb6d2c121267d202
+B,B194,1,FC-Control,parallel_m18_n100_set2_seed1024,2,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B194,2,MD-Base,parallel_m18_n100_set2_seed1024,2,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B195,1,MD-Base,sim38_n100_set2_seed4010,1,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B195,2,FC-Control,sim38_n100_set2_seed4010,1,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B196,1,FC-Control,parallel_m18_n150_set1_seed1028,2,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B196,2,MD-Base,parallel_m18_n150_set1_seed1028,2,60,total per arm,1,97dc1a054dc959b3760c2b9e1f456d2a9472cbc39103937b6cbc4c38040ef92b
+B,B197,1,FC-Control,sim38_n100_set1_seed4009,1,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B197,2,MD-Base,sim38_n100_set1_seed4009,1,60,total per arm,1,1432486edaf25381d84eb9b984dc9594e2ff9174496776aeeeed52b04c6fc5ae
+B,B198,1,MD-Base,parallel_m18_n150_set1_seed1027,2,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B198,2,FC-Control,parallel_m18_n150_set1_seed1027,2,60,total per arm,1,49968fce6ccab2ad097984c211bca98821ee391a3ad3ea8460153c97c32a86ec
+B,B199,1,FC-Control,parallel_m18_n150_set1_seed1025,1,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B199,2,MD-Base,parallel_m18_n150_set1_seed1025,1,60,total per arm,1,47fa3f3460152e542ea61a5c22841bc9bc50c3241e63456374c9c8a90a3c7206
+B,B200,1,FC-Control,parallel_m18_n50_set1_seed1012,2,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+B,B200,2,MD-Base,parallel_m18_n50_set1_seed1012,2,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+B,B201,1,MD-Base,parallel_m18_n50_set2_seed3002,3,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B201,2,FC-Control,parallel_m18_n50_set2_seed3002,3,60,total per arm,1,d05645057fd3baed1ef90705ff4b441c7c198cd306def6b240eafe724c4a8b24
+B,B202,1,MD-Base,opposed_m18_n100_set1_seed2009,1,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B202,2,FC-Control,opposed_m18_n100_set1_seed2009,1,60,total per arm,1,539de95d6e2e6f951c12eb80b6b811f2f722a0ca2496311eec1dec34e9e735b4
+B,B203,1,FC-Control,sim38_n150_set2_seed4016,1,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B203,2,MD-Base,sim38_n150_set2_seed4016,1,60,total per arm,1,6359dc8ad9285783692c3ea2f8a79f3d28b2ef649637aa2a5342cf7d62a2718a
+B,B204,1,MD-Base,parallel_m18_n100_set1_seed1018,3,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B204,2,FC-Control,parallel_m18_n100_set1_seed1018,3,60,total per arm,1,99f4c3d8e2bdc77812cc9377462e09cef8c49b5560285e3ef073030ec5a9e597
+B,B205,1,MD-Base,sim38_n100_set2_seed4010,3,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B205,2,FC-Control,sim38_n100_set2_seed4010,3,60,total per arm,1,4fc290286990b2c504944a11174a44c249b809f8c336fc18c9297f7b40f63f60
+B,B206,1,MD-Base,parallel_m18_n100_set2_seed1024,3,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B206,2,FC-Control,parallel_m18_n100_set2_seed1024,3,60,total per arm,1,a8bd8f0903253e104d8378554b9dba62388edbdfca08d91a36b747f545f614bd
+B,B207,1,MD-Base,opposed_m18_n100_set2_seed2011,3,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B207,2,FC-Control,opposed_m18_n100_set2_seed2011,3,60,total per arm,1,026c816da90b8cddcef9ea19fa1f4c3646668429e9a868d9bb00623500f7eaf7
+B,B208,1,FC-Control,sim38_n100_set1_seed4007,2,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B208,2,MD-Base,sim38_n100_set1_seed4007,2,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B209,1,MD-Base,sim38_n150_set1_seed4015,1,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B209,2,FC-Control,sim38_n150_set1_seed4015,1,60,total per arm,1,5506eecf8bf010b915bf5b13b8e1163cb03cffd3c31dc3453f12f73b2885a055
+B,B210,1,FC-Control,parallel_m18_n100_set1_seed3003,1,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B210,2,MD-Base,parallel_m18_n100_set1_seed3003,1,60,total per arm,1,768763010a47919f1cc86fe598430b2ec9d93fb1b650a9ad09292896dd146525
+B,B211,1,MD-Base,parallel_m18_n150_set2_seed1029,1,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B211,2,FC-Control,parallel_m18_n150_set2_seed1029,1,60,total per arm,1,926607dbd08569b4d7b9a5d2aaa115a87a667b023e0681539f01aa8d525e6695
+B,B212,1,MD-Base,sim38_n100_set1_seed4007,3,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B212,2,FC-Control,sim38_n100_set1_seed4007,3,60,total per arm,1,6957504bc20fd8254f14b56d3e4a823424e007b593e97f0f57fa3276f646457f
+B,B213,1,MD-Base,opposed_m18_n30_set1_seed2001,2,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B213,2,FC-Control,opposed_m18_n30_set1_seed2001,2,60,total per arm,1,19d62035d8602423df7df60db510cdeb22ca11f5ac3525532fc32f8947765a8b
+B,B214,1,MD-Base,parallel_m18_n50_set2_seed1016,1,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B214,2,FC-Control,parallel_m18_n50_set2_seed1016,1,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B215,1,MD-Base,parallel_m18_n50_set1_seed1012,3,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+B,B215,2,FC-Control,parallel_m18_n50_set1_seed1012,3,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+B,B216,1,FC-Control,sim38_n100_set2_seed4012,2,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B216,2,MD-Base,sim38_n100_set2_seed4012,2,60,total per arm,1,af2ccfa6b89ceb623285375e01edd8e5e6fcec89abd62412b200f87d26b2e06a
+B,B217,1,MD-Base,parallel_m18_n100_set2_seed1023,2,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B217,2,FC-Control,parallel_m18_n100_set2_seed1023,2,60,total per arm,1,0ab30dc9212d6be607f3214c89435b39e3073e4a9cc39dbb93bf54892df7408d
+B,B218,1,FC-Control,parallel_m18_n50_set1_seed3001,3,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B218,2,MD-Base,parallel_m18_n50_set1_seed3001,3,60,total per arm,1,d5290a6dbbdf72d722273c1af4da0bbdab786c8ff2babe8f6c479a01c4c8b48c
+B,B219,1,FC-Control,parallel_m18_n30_set1_seed1002,2,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B219,2,MD-Base,parallel_m18_n30_set1_seed1002,2,60,total per arm,1,c99c57b4f9d1102832719b5e539f9b4cbe99654da09701ec183ab1f2c59d829d
+B,B220,1,MD-Base,sim38_n50_set1_seed4003,2,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B220,2,FC-Control,sim38_n50_set1_seed4003,2,60,total per arm,1,6c5d3e0dc474da354d9f12af67820865d249006262a72875cf788dfb8ec05c98
+B,B221,1,FC-Control,parallel_m18_n50_set2_seed1016,2,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B221,2,MD-Base,parallel_m18_n50_set2_seed1016,2,60,total per arm,1,41d4406d7e5b67dee62d148da4158b23471540fb01caa81b11622cda11fc6cf4
+B,B222,1,MD-Base,parallel_m18_n50_set1_seed1012,1,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55
+B,B222,2,FC-Control,parallel_m18_n50_set1_seed1012,1,60,total per arm,1,04eb983022643e3b8fb9897e96c2a86159f61a64377757f671493adf4b288b55

@@ -1,0 +1,166 @@
+--- a/src/agap_sat/metric_rlt.py
++++ b/src/agap_sat/metric_rlt.py
+@@ -943,6 +943,8 @@
+     return trace
+
+
++C_RECORD = {}
++
+ def _solve_structured_k21(
+     instance: AGAPInstance,
+     structure: DistanceStructure,
+@@ -1247,6 +1249,61 @@
+     heuristic_time = 0.0
+     padberg_cuts_list: list[tuple[int, int, int, int]] = []
+
++    import os
++    arm = os.environ['C_ARM']
++    assert arm in ('C0','C1','C2','C3') and not C_RECORD
++    assert threads==1 and keep_full_y and not any((use_probing,use_padberg,use_apron_rlt,use_clique_cuts_sep))
++    assert contact_mode=='auto' and use_rc_apron
++    use_lp = arm in ('C2','C3')
++    use_fast = arm in ('C1','C3')
++    C_RECORD.update(arm=arm, root_status=m1.Status, root_n=m1.NumVars, root_rows=m1.NumConstrs,
++             root_lp=float(m1.ObjVal) if m1.Status==GRB.OPTIMAL else None,
++             root_method=m1.Params.Method, root_s=root_lp_time, lp_used=False,
++             polish=False, lp_fractional=None, fast=use_fast, seed=seed,
++             clique_rlt=use_clique_rlt, focus=mip_focus, timeout=timeout)
++    def capture(key,x,cost):
++        C_RECORD[key]=dict(x)
++        C_RECORD[key+'_cost']=int(cost)
++    def initial_candidates(r_values):
++        nonlocal best_ub, best_assign, heuristic_method, time_to_best
++        h0=perf_counter()
++        kh=karsu_upper_bound(instance)
++        assert kh is not None
++        capture('k_raw',kh.assignments,kh.objective.total)
++        C_RECORD['k_base_s']=perf_counter()-h0
++        C_RECORD['k_method']=kh.method
++        best_ub,best_assign=kh.objective.total,dict(kh.assignments)
++        heuristic_method=kh.method
++        if use_fast:
++            best_ub,best_assign=_fast_local_search(instance,best_assign,
++                max_time=min(0.45,max(0.08,(hard_deadline-perf_counter())*0.02)))
++            heuristic_method+='+fast-ls'
++        time_to_best=perf_counter()-started
++        capture('k',best_assign,best_ub)
++        C_RECORD.update(k_s=perf_counter()-h0, source='K',tie=False)
++        if use_lp and r_values is not None:
++            t_lp=perf_counter()
++            C_RECORD['lp_used']=True
++            frac=any(1e-5<v<1-1e-5 for v in r_values.values())
++            C_RECORD['lp_fractional']=frac
++            r_int=(_nearest_feasible_r(instance,r_values,tlimits,env) if frac else
++                   {fid:int(round(v)) for fid,v in r_values.items()})
++            y=_greedy_contact_from_r(instance,r_int)
++            val=ev.evaluate(y).total
++            capture('lp_raw',y,val)
++            C_RECORD['lp_base_s']=perf_counter()-t_lp
++            if use_fast:
++                val,y=_fast_local_search(instance,y,
++                    max_time=min(0.65,max(0.1,(hard_deadline-perf_counter())*0.03)))
++            capture('lp',y,val)
++            C_RECORD.update(lp_s=perf_counter()-t_lp,tie=bool(val==best_ub))
++            if val<=best_ub:
++                best_assign,best_ub=y,val
++                C_RECORD['source']='LP'
++                heuristic_method='lp-apron'+('+fast-ls' if use_fast else '')
++                time_to_best=perf_counter()-started
++        capture('initial',best_assign,best_ub)
++        C_RECORD.update(init_s=perf_counter()-h0,selected_at=perf_counter()-started)
+     if m1.Status == GRB.OPTIMAL:
+         lp_val = float(m1.ObjVal)
+         lp_lower = max(lp_lower, ceil(lp_val - 1e-5))
+@@ -1300,41 +1357,10 @@
+                     break
+
+         # ------------------------------------------------------------------
+-        # PHASE 2: Fast Multi-Start Primal (LP-Apron + Fast LS + Contact Polish)
+-        # ------------------------------------------------------------------
+-        h_started = perf_counter()
+-        if m1.Status == GRB.OPTIMAL:
+-            r_vals = {fid: float(x1[fid, remote].X) for fid in fids}
+-            frac_list = [fid for fid in fids if 1e-5 < r_vals[fid] < 1.0 - 1e-5]
+-            if not frac_list:
+-                r_int = {fid: int(round(r_vals[fid])) for fid in fids}
+-            else:
+-                r_int = _nearest_feasible_r(instance, r_vals, tlimits, env)
+-            init_assign = _greedy_contact_from_r(instance, r_int)
+-            ls_cap = min(0.65, max(0.1, (hard_deadline - perf_counter()) * 0.03))
+-            best_ub, best_assign = _fast_local_search(
+-                instance, init_assign, max_time=ls_cap
+-            )
+-            heuristic_method = "lp-apron+fast-ls"
+-            time_to_best = perf_counter() - started
+-        else:
+-            r_vals = {fid: 0.0 for fid in fids}
+-
+-        # Check cheap karsu_upper_bound + fast LS & keep strictly better incumbent!
+-        if perf_counter() - started < timeout * 0.40:
+-            kh = karsu_upper_bound(instance)
+-            if kh is not None:
+-                kh_ub, kh_assign = _fast_local_search(
+-                    instance,
+-                    kh.assignments,
+-                    max_time=min(0.45, max(0.08, (hard_deadline - perf_counter()) * 0.02)),
+-                )
+-                if best_ub is None or kh_ub < best_ub:
+-                    best_ub = kh_ub
+-                    best_assign = kh_assign
+-                    heuristic_method = f"{kh.method}+fast-ls"
+-                    time_to_best = perf_counter() - started
+-
++        # Both factors end at the point of selection, before common refinement.
++        h_started=perf_counter()
++        r_vals={fid:float(x1[fid,remote].X) for fid in fids}
++        initial_candidates(r_vals)
+         # Compact 1D contact-only MIP polish on the winning apron vector r_int (n <= 120)
+         if (
+             best_assign is not None
+@@ -1346,6 +1372,7 @@
+                 3.0,
+                 max(0.2, (hard_deadline - perf_counter()) * 0.07),
+             )
++            C_RECORD['polish']=True
+             p_ub, p_assign = _polish_contact_assignment(
+                 instance, r_best, best_assign, layout, env, polish_budget, seed
+             )
+@@ -1360,6 +1387,8 @@
+                     heuristic_method = "lp-apron+polish+fast-ls"
+                     time_to_best = perf_counter() - started
+         heuristic_time = perf_counter() - h_started
++        capture('refined',best_assign,best_ub)
++        C_RECORD['refined_at']=perf_counter()-started
+
+         if best_ub is not None and lp_lower >= best_ub:
+             if not _is_feasible(instance, best_assign) or _terminal_remote_counts(instance, best_assign) != tlimits:
+@@ -1405,15 +1434,11 @@
+                 model_fingerprint=compute_model_fingerprint(m1),
+             )
+     else:
+-        r_vals = {fid: 0.0 for fid in fids}
+-        kh = karsu_upper_bound(instance)
+-        if kh is not None:
+-            best_ub = kh.objective.total
+-            best_assign = kh.assignments
+-            heuristic_method = kh.method
+-            time_to_best = perf_counter() - started
+-
+-    # ------------------------------------------------------------------
++        r_vals={fid:0.0 for fid in fids}
++        initial_candidates(None)
++        heuristic_time=C_RECORD['init_s']
++        capture('refined',best_assign,best_ub)
++        C_RECORD['refined_at']=perf_counter()-started
+     # PHASE 3: Exact Reduced-Cost Fixing + Dual-Simplex Probing on r_i
+     # ------------------------------------------------------------------
+     fixed_r: dict[str, int] = {}
+@@ -1601,6 +1626,8 @@
+
+     # Helper to run Gurobi MIP with progress tracking + hard wall-clock termination!
+     def run_mip_with_callback(model_mip, x_map, apron_set):
++        capture('premip',best_assign,best_ub)
++        C_RECORD['premip_at']=perf_counter()-started
+         progress: list[tuple[float, float, float]] = []
+         best_cb = {"obj": float("inf"), "t": None}
+         root_cb = {"t": None}

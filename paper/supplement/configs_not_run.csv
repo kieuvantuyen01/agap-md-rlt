@@ -1,0 +1,3 @@
+config,standard,factorial,block,apron_rlt,triangle,clique_sep,probing,runner,arguments
+sf_no_phase2_m2,1,0,synthetic,,,,,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-clique-rlt --contact-mode flow
+sf_decomp_only,1,0,synthetic,,,,,cli,--method metric-rlt-mip --profile K21 --threads 1 --timeout 60 --no-apron-rlt --no-padberg-cuts --no-rc-apron-fixing --no-apron-probing --no-clique-rlt --contact-mode flow

@@ -1,0 +1,71 @@
+--- a/src/agap_sat/cli.py
++++ b/src/agap_sat/cli.py
+@@ -166,6 +166,8 @@
+     parser.add_argument(
+         "--contact-mode", choices=("auto", "flow", "cuts"), default="auto"
+     )
++    parser.add_argument("--lean-report", action="store_true",
++                        help="Skip conceptual pair counts and reuse the analytical LR bound report")
+     parser.add_argument("--config-id")
+     parser.add_argument("--dataset-id")
+     parser.add_argument("--split-label")
+@@ -345,7 +347,11 @@
+         else "soft-pair" if args.method == "maxsat"
+         else "transport-z"
+     )
+-    if args.method == "metric-rlt-mip" or (
++    if getattr(args, "lean_report", False):
++        # These diagnostics enumerate gate pairs after the solve. Actual model
++        # dimensions are reported independently via variables and constraints.
++        variables_before = variables_after = None
++    elif args.method == "metric-rlt-mip" or (
+         args.method in {"mip", "karsu23-rfh"} and len(instance.flights) * len(instance.gates) > 5000
+     ):
+         x_only = sum(len(f.eligible_gates) for f in instance.flights)
+@@ -488,6 +494,7 @@
+         "reporting_reserve": getattr(args, "reporting_reserve", None),
+         "sat_calls": getattr(solution, "solve_calls", None),
+         "variables": getattr(solution, "variables", None),
++        "lean_report": getattr(args, "lean_report", False),
+         "variables_before_preprocess": variables_before,
+         "variables_after_preprocess": variables_after,
+         "objective_encoding": objective_representation,
+@@ -762,6 +769,7 @@
+                 update=args.lr_update,
+                 conflict_form=args.conflict_form,
+                 primal_heuristic=args.primal_heuristic,
++                reuse_report=args.lean_report and not args.strong_bounds and args.lower_bound != "lp",
+             ).solution
+         elif args.method == "karsu23-rfh":
+             solution = solve_karsu23_rfh(
+--- a/src/agap_sat/lagrangian.py
++++ b/src/agap_sat/lagrangian.py
+@@ -573,6 +573,7 @@
+     analytical_lower_bound: int | None = None,
+     max_iterations: int = 1000,
+     multiplier_scale: int = 1000,
++    reuse_report: bool = False,
+ ) -> LagrangianRun:
+     """Okur et al. four-index relaxation with certified scaled multipliers."""
+
+@@ -586,8 +587,10 @@
+         raise ValueError("timeout must be positive")
+     started = perf_counter()
+     evaluator = MaxSATModel(instance)
++    analytical_report = None
+     if analytical_lower_bound is None:
+-        analytical_lower_bound = compute_bound_report(instance).walking_lb
++        analytical_report = compute_bound_report(instance)
++        analytical_lower_bound = analytical_report.walking_lb
+     heuristic_time = warm_start_heuristic_time
+     heuristic_method = warm_start_method
+     if warm_start is None:
+@@ -850,6 +853,8 @@
+         bound_certificate_hash=certificate_hash,
+         fixing_count=len(fixed_zero),
+         selected_route="okur25-lr",
++        bound_components=(analytical_report.to_dict()
++                          if reuse_report and analytical_report is not None else None),
+     )
+     return LagrangianRun(
+         solution=solution,

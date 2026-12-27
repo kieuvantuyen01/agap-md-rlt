@@ -1,0 +1,62 @@
+{
+  "name": "toy-karsu-2021",
+  "profile": "karsu2021",
+  "buffer": 0,
+  "gates": [
+    {"id": "D1", "terminal": "domestic"},
+    {"id": "I1", "terminal": "international"},
+    {"id": "APRON", "unlimited": true}
+  ],
+  "remote_gates": ["APRON"],
+  "flights": [
+    {
+      "id": "D-A",
+      "terminal": "domestic",
+      "arrival": 480,
+      "departure": 540,
+      "eligible_gates": ["D1", "APRON"],
+      "departing_passengers": 20,
+      "arriving_passengers": 30
+    },
+    {
+      "id": "D-B",
+      "terminal": "domestic",
+      "arrival": 510,
+      "departure": 570,
+      "eligible_gates": ["D1", "APRON"],
+      "departing_passengers": 25,
+      "arriving_passengers": 15
+    },
+    {
+      "id": "I-A",
+      "terminal": "international",
+      "arrival": 600,
+      "departure": 660,
+      "eligible_gates": ["I1", "APRON"],
+      "departing_passengers": 30,
+      "arriving_passengers": 20
+    },
+    {
+      "id": "I-B",
+      "terminal": "international",
+      "arrival": 630,
+      "departure": 690,
+      "eligible_gates": ["I1", "APRON"],
+      "departing_passengers": 10,
+      "arriving_passengers": 40
+    }
+  ],
+  "distances": {
+    "terminal_to_gate": {"D1": 100, "I1": 180, "APRON": 800},
+    "gate_to_terminal": {"D1": 100, "I1": 180, "APRON": 800},
+    "gate_to_gate": {
+      "D1": {"D1": 0, "I1": 280, "APRON": 800},
+      "I1": {"D1": 280, "I1": 0, "APRON": 800},
+      "APRON": {"D1": 800, "I1": 800, "APRON": 0}
+    }
+  },
+  "transfer_passengers": [
+    {"from": "D-A", "to": "I-A", "passengers": 12}
+  ],
+  "forbidden_assignment_pairs": []
+}
