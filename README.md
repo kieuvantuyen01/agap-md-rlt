@@ -1,6 +1,6 @@
 # AGAP MD-RLT reproducibility artifact
 
-This private companion repository accompanies the manuscript **Tighter bounds for airport gate assignment using corridor and zone flows**. It packages the solver source, tests, 74 synthetic input instances, manuscript source, and deterministic table-checking scripts. The public paper claim is supported by the source and CSV summaries in this repository.
+This public companion repository accompanies the manuscript **Tighter bounds for airport gate assignment using corridor and zone flows**. It packages the solver source, tests, 74 synthetic input instances, manuscript source, and deterministic table-checking scripts. The public paper claim is supported by the source and CSV summaries in this repository.
 
 ## Contents
 
@@ -38,4 +38,4 @@ The 74 synthetic inputs are fully included and hashed in `data/synthetic_manifes
 
 ## Citation and reuse
 
-See `CITATION.cff` and `NOTICE.md`. This private artifact does not grant an open-source license at this stage.
+See `CITATION.cff` and `NOTICE.md`. This artifact does not grant an open-source license at this stage.
